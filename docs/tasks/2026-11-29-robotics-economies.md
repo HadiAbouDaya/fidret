@@ -1,6 +1,6 @@
-# Robotics and the international economy
+# Robotics field guide and international research
 
-- Status: review
+- Status: active
 - Human owner: Hadi Abou Daya
 - Agent or harness: Codex
 - Branch: hadi/robotics-economies-research
@@ -14,24 +14,27 @@ Explain where robotics is used, what AI currently enables and where research is 
 
 ## Scope
 
-Research checkpoint and proposed learning experience for the [physical AI practice](../foundation/physical-ai.md). The main international comparison covers industrial robots because comparable installation and employment denominators exist. Service applications broaden the discussion where outcomes can be measured independently.
+A public illustrated field guide for the [physical AI practice](../foundation/physical-ai.md). The main international comparison covers industrial robots because comparable installation and employment denominators exist. Service applications broaden the discussion where outcomes can be measured independently.
 
 ## Execution boundaries
 
-- Authorized scope: investigate and propose the conclusion for discussion.
+- Authorized scope: build, independently fact-check, improve and publish the approved field guide. Hadi requested live publication after review.
 - Worktree: fidret-robotics-economies, based on ca0299d.
-- Dependencies: Hadi's editorial agreement before drafting or implementation.
-- Coordination: Codex owns the task record and register. Read-only research covered adoption, technical evidence and economic studies.
+- Dependencies: Publication depends on independent review, verification and protected-branch checks.
+- Coordination: The article writer owns the Markdown. The guide designer owns the illustrated component and its conditional CSS. The independent critic checks facts and reading experience. Codex integrates the routes and discovery, verifies and releases.
 
 ## Plan
 
-Compare evidence at the levels of the task, factory, worker and trading partner. Use representative applications and label the maturity of each example. Revisit the scope with Hadi after the discussion.
+Compare evidence at the levels of the task, factory, worker and trading partner. Use representative applications and label the maturity of each example. Build the four-setting guide, conduct an independent source and editorial review, fix findings, verify the rendered experience, then release and check the live page.
 
 ## Acceptance criteria
 
 - A1: Date the adoption measures, identify leaders by metric and distinguish deployed robots from AI-specific evidence.
 - A2: Explain what AI changes, the strength of the evidence, and why jobs and trade can move in different directions.
 - A3: Present an informational field-guide concept and obtain Hadi's decision on the proposed conclusion before writing the section.
+
+- A4: Four illustrated settings, native interaction, dated sources, mobile and keyboard access and complete HTML support the approved field guide.
+- A5: Independent review has resolved material findings, repository gates pass and the published page is verified.
 
 ## Research evidence as of 29 November 2026
 
@@ -90,7 +93,7 @@ Hadi asked for depth that shows a specialist's judgment. The following cases sup
 
 Hadi clarified the editorial purpose on 29 November 2026. Give readers an accessible account of robotics, the present state of AI in the field and its likely direction. The earlier purchasing exercise is superseded. Use the technical evidence above to explain capabilities. Keep geographic and economic context proportionate to the field guide.
 
-Proposed takeaway for agreement: specialized robots already do substantial work. AI is expanding how robots learn tasks, interpret unfamiliar scenes and adjust movements using physical feedback. Reliable transfer across objects, environments and robot bodies is the open research question. Proposed presentation: an illustrated field guide that readers can explore by application, with dated examples marked in everyday use, being piloted or under research.
+Hadi approved this takeaway and the field guide on 29 November 2026: specialized robots already do substantial work. AI is expanding how robots learn tasks, interpret unfamiliar scenes and adjust movements using physical feedback. Reliable transfer across objects, environments and robot bodies is the open research question. Approved presentation: an illustrated field guide that readers can explore by application, with dated examples marked in everyday use, being piloted or under research.
 
 Examples beyond factory automation: compare surgeon-directed instrument motion, mobile robots carrying loads, and experimental crop recognition in the field. Explain how roles differ for the operator and for software. Human-video research offers a concrete direction: ORION inferred sequences of relationships among objects from a demonstration, allowing a robot to reproduce the task in the studied settings. The evidence supports a research direction under specified conditions. [FDA guide to computer-assisted surgery](https://www.fda.gov/medical-devices/surgery-devices/computer-assisted-surgical-systems) · [Agriculture field trials](https://www.mdpi.com/2624-7402/8/4/133) · [ORION research](https://doi.org/10.1007/s10514-026-10253-8)
 
@@ -98,17 +101,18 @@ Examples beyond factory automation: compare surgeon-directed instrument motion, 
 
 - Profile: feature
 - Depth: Standard
-- Rationale: Discovery for a prospective Lab and section. Hold subsequent work for the owner's editorial decision.
-- Current phase: ideation
-- Gate basis: Hadi requested review of the conclusion before writing.
-- Operation status: Research discussion only.
+- Rationale: Deliver the approved illustrated field guide through the existing static publishing path.
+- Current phase: operation
+- Gate basis: Hadi approved the field guide and authorized publication after review.
+- Operation status: Protected PR, automatic production build and direct live checks planned.
 
 | Stages | Disposition | Evidence or reason |
 | --- | --- | --- |
 | state-init, workspace-detection, workspace-scaffold, intent-capture, scope-definition, market-research, team-formation | complete | Inspected the existing Lab and divided primary-source research across technology, geography and economic effects. |
-| feasibility, approval-handoff | active | The informational direction is clear. The proposed reader takeaway awaits discussion. |
-| rough-mockups, contract-design, delivery-planning, domain-design, practices-discovery, refined-mockups, requirements-analysis, reverse-engineering, units-generation, user-stories, build-and-test, ci-pipeline, code-generation, functional-design, infrastructure-design, nfr-design, nfr-requirements | deferred | Revisit proportionately after agreement on the reader takeaway. |
-| deployment-execution, deployment-pipeline, environment-provisioning, feedback-optimization, incident-response, observability-setup, performance-validation | skipped | Publication and operation are outside this research checkpoint. |
+| feasibility, approval-handoff, practices-discovery, requirements-analysis, reverse-engineering, delivery-planning, domain-design, units-generation, user-stories, nfr-requirements | complete | Hadi approved the field guide. Tasks cover four settings, country roles, evidence maturity, source review and accessible reading. |
+| rough-mockups, refined-mockups, functional-design, nfr-design, code-generation, build-and-test, performance-validation, feedback-optimization | complete | Actual responsive renders, independent fact-check and editorial corrections reviewed. |
+| contract-design, infrastructure-design, ci-pipeline, deployment-pipeline, environment-provisioning, observability-setup, incident-response | skipped | Existing Astro, GitHub checks and Cloudflare delivery cover the release. No new infrastructure. |
+| deployment-execution | active | Release through main and verify the deployed content and discovery routes. |
 
 ## Traceability
 
@@ -116,18 +120,24 @@ Examples beyond factory automation: compare surgeon-directed instrument motion, 
 | --- | --- | --- | --- |
 | A1 | Adoption evidence above | Cross-checked the 2026 industrial and service releases, November density release and Japanese shipment denominator. | pass |
 | A2 | Technical evidence and economic studies above | Compared a field deployment, an industry pilot, a multisite preprint, labor studies and a replication. | pass |
-| A3 | Field guide in Decisions | Informational scope confirmed. The proposed takeaway awaits agreement. | pending |
+| A3 | Field guide in Decisions | Hadi approved the field guide before authoring. | pass |
+| A4 | Published article and four-setting guide | Chromium and WebKit reading paths, no-JS history, draft withdrawal, accessible keyboard navigation and print checked. | pass |
+| A5 | Independent review and publication | Independent factual and editorial review passed. Exact-head remote checks and production verification follow. | pending |
 
 ## Verification
 
 The repository gate `sh scripts/check_deployment.sh` passed with the pinned dependencies. It rebuilt the existing 28 pages locally. It passed again at the specialist research checkpoint. Recalculated the throughput denominators, intervention load, batch thresholds and failure bounds independently. Checked evidence against named primary sources and distinguished observed outcomes, forecasts, and scenario assumptions on 29 November 2026.
 
+Production-shaped build generated 30 pages. The local deployment gate passed (68 Node checks and 122 Python tests). All 65 Chromium browser regressions passed, including a new four-setting keyboard, direct-link, history and printable-view test with JavaScript disabled. Inspected actual renders at 320, 390, 768 and 1360 CSS pixels, 200% root text at 320, and print output with eight views. A separate WebKit 27.2 mobile-viewport smoke test verified native comparison, reload and back. The static site and SEO validators passed. The live branch-protection settings required foundation, runtime-bootstrap and seo-geo with strict updates and administrator enforcement.
+
+An independent AI reviewer checked the published text and eight scenes against the original papers, operator reports and data releases. Revisions clarified Spanish manufacturers’ previous sourcing, the hospital experiment on eight ex vivo specimens and the status of the warehouse example. The review also led to a shorter opening and the late-season farm drawing now obscures the same weeds visible in the earlier scene. The reviewer rechecked the final reading experience and reported no outstanding substantive findings. Human engagement and clinical or equipment performance were not tested by Fidret.
+
 ## Handoff
 
-- Checkpoint: Research available. Hadi clarified the informational direction. The proposed field-guide takeaway awaits discussion.
-- Remaining work: Review and agree the conclusion before authoring the section and Lab.
-- Next action: Discuss the conclusion about established applications, adaptive capabilities and transfer to unfamiliar settings.
-- Blockers: Hadi's editorial decision for website work.
-- Acceptance basis: Research requested. Conclusion proposed.
-- Publication: Local research checkpoint only.
+- Checkpoint: Field guide built, independently reviewed, revised and locally verified.
+- Remaining work: Protected PR checks, merge and direct production verification.
+- Next action: Verify the release head and review state, merge after checks, and check production.
+- Blockers: None.
+- Acceptance basis: Hadi approved building and publishing the reviewed guide.
+- Publication: Public-ready source on the task branch. The public URL needs verification after merge.
 - Last verified: 2026-11-29 against the linked releases, papers and operating reports.

@@ -1,0 +1,206 @@
+.robotics-guide {
+  margin-block: 0 clamp(2.5rem, 5vw, 5rem);
+  border-block-start: 1px solid var(--fd-control-border);
+  padding-block-start: clamp(1rem, 2vw, 1.75rem);
+}
+.robotics-guide > h2 {
+  margin: 0 0 .8rem;
+  font-size: clamp(1.55rem, 3.4vw, 2.75rem);
+  letter-spacing: -.045em;
+}
+.rg-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .4rem;
+  margin-bottom: .85rem;
+}
+.rg-settings a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem 1rem;
+  border: 1px solid var(--fd-control-border);
+  border-radius: 2rem;
+  color: var(--fd-forest);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.rg-settings a:hover { text-decoration: underline; }
+.rg-settings a:focus-visible, .rg-compare:focus-visible, .rg-source:focus-visible {
+  outline-offset: 2px;
+}
+.rg-plates { border-block-end: 1px solid var(--fd-rule); }
+.rg-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding-block-end: 1.4rem;
+  scroll-margin-top: 4rem;
+}
+.rg-plate + .rg-plate { margin-top: 1rem; }
+.rg-plate:focus-visible { outline-offset: 4px; }
+.rg-figure {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-self: stretch;
+  align-items: center;
+  margin: 0;
+  background: var(--fd-forest);
+  color: var(--fd-ivory);
+  border-radius: var(--fd-radius);
+}
+.rg-figure figcaption {
+  border-top: 1px solid #58766b;
+  margin: 0 clamp(.95rem, 2vw, 1.6rem);
+  padding: .8rem 0 1rem;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.rg-drawing { display: block; width: 100%; max-height: 18.5rem; }
+.rg-drawing g { stroke-width: 2; }
+.rg-drawing .rg-line { stroke: #e0ebdc; stroke-width: 2.2; }
+.rg-drawing .rg-fine { stroke: #a8c1ae; stroke-width: 1.35; }
+.rg-drawing .rg-guide-line { stroke: #dfb69a; stroke-dasharray: 4 6; }
+.rg-drawing .rg-motion { stroke: #efbd95; stroke-width: 2.4; }
+.rg-drawing .rg-metal { fill: #35594c; stroke: #dae6d8; }
+.rg-drawing .rg-surface { fill: #284c40; stroke: #a6bfae; }
+.rg-drawing .rg-part, .rg-drawing .rg-weed { fill: #e4af87; stroke: #edc2a2; }
+.rg-drawing .rg-leaf { fill: #3e6551; stroke: #bad0b8; }
+.rg-drawing .rg-soil { stroke: #577363; stroke-dasharray: 2 6; }
+.rg-copy { min-width: 0; max-width: 39rem; padding-block: .6rem; }
+.rg-stage {
+  margin: 0 0 .7rem;
+  color: var(--fd-muted);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.rg-stage span { padding-inline: .25rem; }
+.rg-copy h3 {
+  margin: 0 0 .85rem;
+  font-size: clamp(1.65rem, 3.1vw, 2.9rem);
+  line-height: 1.08;
+  text-wrap: balance;
+  letter-spacing: -.045em;
+}
+.rg-copy > p:not(.rg-stage) {
+  margin: 0 0 .8rem;
+  line-height: 1.6;
+  font-size: clamp(.95rem, 1.2vw, 1.0625rem);
+}
+.rg-compare {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: .65rem;
+  padding: .5rem .9rem;
+  border: 1px solid var(--fd-control-border);
+  border-radius: var(--fd-radius);
+  background: var(--fd-sage);
+  color: var(--fd-forest);
+  font-size: .91rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.rg-compare:hover { text-decoration: underline; }
+.rg-compare span { flex: none; font-size: 1.15em; }
+.rg-source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .2rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+@supports selector(:has(*)) {
+  /* Native fragments preserve the exact illustrated example in shared links and browser history. */
+  .rg-plate { display: none; }
+  .rg-plate + .rg-plate { margin-top: 0; }
+  .rg-plate:target, .rg-plates:not(:has(.rg-plate:target)) > .rg-plate:first-child { display: grid; }
+  .robotics-guide:not(:has(.rg-plate:target)) .rg-settings a[href="#rg-factory"],
+  .robotics-guide:has(.rg-plate[data-setting="factory"]:target) .rg-settings a[href="#rg-factory"],
+  .robotics-guide:has(.rg-plate[data-setting="warehouse"]:target) .rg-settings a[href="#rg-warehouse"],
+  .robotics-guide:has(.rg-plate[data-setting="hospital"]:target) .rg-settings a[href="#rg-hospital"],
+  .robotics-guide:has(.rg-plate[data-setting="farm"]:target) .rg-settings a[href="#rg-farm"] {
+    background: var(--fd-forest);
+    border-color: var(--fd-forest);
+    color: var(--fd-ivory);
+    text-decoration: underline;
+  }
+}
+@media (max-width: 750px) {
+  .rg-plate { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .rg-drawing { max-height: clamp(8rem, 43vw, 15rem); }
+  .rg-figure figcaption { padding-block: .55rem .65rem; }
+  .rg-copy { padding-block: 0; }
+  .rg-settings { gap: .35rem; }
+  .rg-settings a { padding-inline: .65rem; }
+}
+@media (max-width: 400px) {
+  .rg-settings { gap: .2rem; }
+  .rg-settings a { padding-inline: .4rem; font-size: .875rem; }
+}
+@media (forced-colors: active) {
+  .rg-figure { forced-color-adjust: none; }
+  .rg-settings a { border-color: ButtonText; }
+}
+@media print {
+  .robotics-guide { margin-bottom: 1rem; }
+  .rg-settings, .rg-compare { display: none; }
+  .robotics-guide .rg-plate { display: block; margin-top: .8rem; padding: .8rem 0; break-inside: avoid; border-top: 1px solid; }
+  .rg-plates .rg-figure { float: right; width: 35%; margin: 0 0 .6rem 1rem; print-color-adjust: exact; }
+  .rg-drawing { max-height: 8rem; }
+  .rg-copy { max-width: none; }
+  .rg-plate::after { display: block; clear: both; content: ""; }
+  .rg-source { min-height: 0; }
+}
+
+/* The illustrated guide is the article's first reading destination. */
+.lab-piece.robotics-article {
+  padding-top: clamp(.35rem, 1vw, 1rem);
+}
+.robotics-article .lab-piece-heading {
+  max-width: none;
+  padding-block: .5rem clamp(1rem, 2.8vw, 2.5rem);
+}
+.robotics-article .lab-piece-heading h1 {
+  max-width: 18ch;
+  margin: 0 0 .65rem;
+}
+.robotics-article .lab-piece-heading .lab-lead {
+  margin: 0;
+  max-width: 44ch;
+}
+.robotics-article .lab-piece-heading .lab-piece-meta {
+  display: flex;
+  align-items: center;
+  gap: 0 .9rem;
+  font-size: .8125rem;
+}
+@media (min-width: 850px) {
+  .robotics-article .lab-piece-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+  }
+  .robotics-article .lab-piece-heading h1 {
+    grid-row: span 2;
+    margin: 0;
+    font-size: clamp(2.85rem, 4.65vw, 4.6rem);
+  }
+  .robotics-article .lab-piece-heading .lab-lead { align-self: end; }
+  .robotics-article .lab-piece-heading .lab-piece-meta { align-self: start; }
+}
+@media (max-width: 365px) {
+  .robotics-article .lab-piece-heading h1 { font-size: 2.25rem; }
+  .robotics-article .lab-piece-heading .lab-lead { font-size: 1rem; }
+}

@@ -19,6 +19,7 @@ const workspaceRoutes = new Set([
   'lab/ai-software-factory/index.html',
 ]);
 const boundaryRoute = 'lab/agentic-company-harness/index.html';
+const roboticsRoute = 'lab/robotics-field-guide/index.html';
 const referenceRoutes = new Set([
   'lab/autonomous-farm/blueprint/index.html',
   'lab/autonomous-farm/scenario-desk/index.html',
@@ -29,7 +30,7 @@ const referenceRoutes = new Set([
 function representativeFixture() {
   const root = fixture();
   // Exercise all route variants independently of the current editorial status.
-  for (const slug of ['autonomous-farm', 'ai-software-factory', 'agentic-company-harness', 'ordinary-style-fixture']) {
+  for (const slug of ['autonomous-farm', 'ai-software-factory', 'agentic-company-harness', 'robotics-field-guide', 'ordinary-style-fixture']) {
     const data = {
       schema_version: 1, slug, title: 'Stylesheet publication fixture',
       kind: 'technical-note', status: 'published', authors: ['hadi'],
@@ -144,11 +145,12 @@ test('rendered Lab variants load their own component styles and invalidate only 
   let result = buildSite(root);
   assert.equal(result.status, 0, result.output);
   const originalLinks = stylesByRoute(root);
-  for (const route of [...workspaceRoutes, boundaryRoute, ...referenceRoutes, 'lab/ordinary-style-fixture/index.html']) {
+  for (const route of [...workspaceRoutes, boundaryRoute, roboticsRoute, ...referenceRoutes, 'lab/ordinary-style-fixture/index.html']) {
     assert.ok(originalLinks[route], `${route} must be covered`);
   }
 
   const families = [
+    { name: 'robotics-field-guide.css', selector: /\.robotics-guide\s*\{/, consumers: new Set([roboticsRoute]) },
     { name: 'workspace.css', selector: /\.workspace-stage\s*\{/, consumers: workspaceRoutes },
     { name: 'agentic-boundary.css', selector: /\.authority-bench\s*\{/, consumers: new Set([boundaryRoute]) },
     { name: 'lab-experience.css', selector: /\.reference-title\s*\{/, consumers: referenceRoutes },
