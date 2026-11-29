@@ -1,6 +1,6 @@
 # A simpler reading experience
 
-- Status: active
+- Status: done
 - Human owner: Hadi Abou Daya
 - Agent or harness: Codex
 - Branch: hadi/site-reading-experience
@@ -38,16 +38,16 @@ Measure the existing pages, edit the shared presentation and entrances, inspect 
 - Profile: feature
 - Depth: Standard
 - Rationale: Change reading journeys across an existing static site.
-- Current phase: operation
+- Current phase: complete
 - Gate basis: Hadi's request and existing publication workflow.
-- Operation status: Implementation reviewed and verified. GitHub required checks and the public production check follow the branch push.
+- Operation status: Feature merged and the redesign verified on fidret.com.
 
 | Stages | Disposition | Evidence or reason |
 | --- | --- | --- |
 | state-init, workspace-detection, workspace-scaffold, feasibility, scope-definition, intent-capture, team-formation, practices-discovery, reverse-engineering, user-stories, requirements-analysis, delivery-planning, domain-design, units-generation, nfr-requirements | complete | Reviewed current checkout and existing visitor journeys, selected priority readers and divided page ownership. |
 | rough-mockups, refined-mockups, functional-design, nfr-design, code-generation, build-and-test, feedback-optimization, performance-validation | complete | Compared real pages with the published baseline, corrected a doubled-text overflow, and independently rechecked all 30 routes. |
 | contract-design, market-research, ci-pipeline, infrastructure-design, deployment-pipeline, environment-provisioning, incident-response, observability-setup | skipped | Existing product identity, readers, content, infrastructure and test contracts suffice. |
-| approval-handoff, deployment-execution | planned | Verify changes through the repository publication workflow. |
+| approval-handoff, deployment-execution | complete | Protected release and custom-domain checks passed. See the release evidence below. |
 
 ## Traceability
 
@@ -67,12 +67,14 @@ Compared the production-shaped main build at 0af5262 with revised pages in Chrom
 
 Reviewed mobile and desktop renders. An independent reviewer found a 200%-text overflow in the homepage grid; after its fix, all 30 routes fit a 320px viewport at both normal and doubled browser default text. All current internal fragments resolved. Checked keyboard navigation from Home to Lab, the robotics guide, its sources and Contact. The protected deployment gate passed (68 Node tests, 122 Python tests and 30 built pages); the browser suite passed 66 tests. These checks do not measure comprehension in a human reader study.
 
+[Release PR 77](https://github.com/HadiAbouDaya/fidret/pull/77) merged head 5e3b5a3 as 5c10eee after the required foundation, runtime-bootstrap and seo-geo checks succeeded, with no outstanding review threads. [Cloudflare Pages](https://1f9a580e.fidret.pages.dev) reported successful deployment. A direct comparison against fidret.com matched the released HTML documents, sitemap, llms.txt and linked stylesheets to the tested build. A live 390px Chromium check with JavaScript disabled followed Home, Lab, the robotics farm comparison, its 19 references and the Contact destination. The first reference appeared about 300 CSS pixels from the page top.
+
 ## Handoff
 
-- Checkpoint: Implementation, independent review and local verification complete.
-- Remaining work: Confirm required GitHub checks and public release.
-- Next action: Merge after the exact-head checks pass and verify production.
+- Checkpoint: Redesign published, independently reviewed and verified live.
+- Remaining work: None for this release.
+- Next action: A future reader study could test comprehension.
 - Blockers: None.
 - Acceptance basis: Hadi's request and repository authorization.
-- Publication: Feature branch prepared for protected main release.
-- Last verified: 2026-11-30, local build, independent reflow and navigation checks.
+- Publication: Feature branch pushed and merged in PR 77. The production site serves the redesign.
+- Last verified: 2026-11-30, main 5c10eee, public route/stylesheet comparison and mobile browser journey.
