@@ -7,7 +7,7 @@ const x = (time: number) => 72 + time * 84;
 
 <fieldset class="signal-bench" aria-describedby="signal-instructions">
   <legend>Choose a recorded moment</legend>
-  <p id="signal-instructions">Start at 1 s, then choose 4 s. No new reading arrives: the number stays the same, but can it still be used? These are fixed snapshots, not a live feed.</p>
+  <p id="signal-instructions">Compare 1 s and 4 s to see when the reading expires. Then follow the next arrivals to see how it recovers.</p>
   <div class="signal-selector">
     {walkthroughMoments.map((moment, index) => (
       <>

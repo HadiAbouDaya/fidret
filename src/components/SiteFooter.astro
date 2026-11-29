@@ -1,13 +1,14 @@
-<footer class="site-footer inverse">
+---
+const path = Astro.url.pathname;
+---
+<footer class="site-footer">
   <div class="shell footer-content">
-    <div class="footer-brand"><a class="wordmark footer-wordmark" href="/" aria-label="Fidret home">Fidret<span class="brand-period" aria-hidden="true">.</span></a><p>Trust earned.</p></div>
+    <a class="wordmark footer-wordmark" href="/" aria-label="Fidret home">Fidret<span class="brand-period" aria-hidden="true">.</span></a>
     <nav aria-label="Footer navigation">
-      <a href="/work/">Our work</a>
-      <a href="/project/">About Fidret</a>
-      <a href="/charter/">Company charter</a>
-      <a href="/lab/">Fidret Lab</a>
-      <a href="/contact/">Discuss a project</a>
-      <a href="#main">Back to top</a>
+      <a href="/approach/" aria-current={path === '/approach/' ? 'page' : undefined}>Our approach</a>
+      <a href="/charter/" aria-current={path === '/charter/' ? 'page' : undefined}>Company charter</a>
+      <a href="/contact/" aria-current={path === '/contact/' ? 'page' : undefined}>Contact</a>
+      <a href="#top">Back to top</a>
     </nav>
   </div>
 </footer>

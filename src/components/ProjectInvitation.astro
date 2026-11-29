@@ -6,8 +6,8 @@ interface Props {
 }
 
 const {
-  title = 'An early idea is enough.',
-  description = 'Tell us what is happening and what you would like to change. A question or one example is enough to start a conversation.',
+  title = 'Discuss a project',
+  description = 'Tell Hadi what you would like to change. One example is enough to start.',
 } = Astro.props;
 ---
 <aside class="project-invitation shell" aria-label="Discuss a project">
@@ -15,5 +15,5 @@ const {
     <h2>{title}</h2>
     <p>{description}</p>
   </div>
-  <a class="button" href={projectContact.path}>Talk about an idea</a>
+  <a class="button" href={projectContact.path}>Contact Hadi</a>
 </aside>

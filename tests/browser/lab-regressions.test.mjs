@@ -324,6 +324,10 @@ for (const {path, library} of finders) {
       await page.goto(site.origin + path);
       await ready(page, '[data-topic-finder]');
       const finder = page.locator('[data-topic-finder]');
+      if (!library) {
+        assert.equal(await finder.getAttribute('open'), null, 'article prose starts before the optional topic list');
+        await activate(finder.locator(':scope > summary'));
+      }
       const input = finder.locator('input[type="search"]');
       const items = finder.locator('[data-find-item]');
       const count = await items.count();

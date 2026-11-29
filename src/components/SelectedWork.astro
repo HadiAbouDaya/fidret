@@ -10,13 +10,12 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
   {works.map(work => (
     <article class="selected-work">
       <div class="selected-work-copy">
+        <p class="work-kind">{work.kind}</p>
         <Heading><a href={workPath(work)}>{work.title}</a></Heading>
-        <p>{work.question}</p>
-        <p class="work-made"><strong>What we made:</strong> {work.contribution}</p>
-        <p class="work-kind">{work.scope}</p>
-        <a class="text-link" href={workPath(work)}>{work.overviewLabel}</a>
+        <p>{work.contribution}</p>
+        <p class="work-scope">{work.scope}</p>
       </div>
-      <div class="work-visual-link"><WorkArtifact kind={work.preview} /></div>
+      {(work.preview === 'signal-freshness' || work.preview === 'ai-software-factory') && <WorkArtifact kind={work.preview} />}
     </article>
   ))}
 </div>
