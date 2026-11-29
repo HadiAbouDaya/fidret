@@ -17,34 +17,22 @@ const {piece} = Astro.props;
   <main tabindex="-1" id="main" class="workflow-page">
     <header class="workflow-hero shell">
       <a class="text-link workflow-back" href={`/lab/${piece.data.slug}/`}>Back to the article</a>
-      <div class="workflow-hero-grid">
-        <div>
-
-          <h1>Plan one agent workflow</h1>
-          <p class="workflow-lead">Before connecting more tools, write down what a useful result looks like, which actions are allowed and what happens when the outcome is uncertain.</p>
-          <div class="hero-actions"><a class="button" href={DOWNLOAD_PATH} download="fidret-agent-workflow-brief.md">Download the editable brief</a><a class="text-link" href="#contracts">Work through the contracts</a></div>
-          <p class="workflow-format">Markdown · edit in your own workspace. Or print this page for a discussion.</p>
-        </div>
-        <aside class="workflow-specimen inverse" aria-labelledby="specimen-title">
-          <p class="workflow-specimen-label">Fictional trial boundary</p>
-          <h2 id="specimen-title">Draft a support reply for review</h2>
-          <dl><div><dt>The task</dt><dd>One synthetic support ticket.</dd></div><div><dt>The artifact</dt><dd>A reply for a person to review.</dd></div><div><dt>The limit</dt><dd>No customer sending. No deployment.</dd></div><div><dt>When uncertain</dt><dd>Stop, reconcile and involve the owner.</dd></div></dl>
-          <p>A planning example. No system is connected here.</p>
-        </aside>
-      </div>
+      <h1>Plan one agent workflow</h1>
+      <p class="workflow-lead">Use five questions to agree what an agent may do, what evidence it must keep and when someone needs to step in.</p>
+      <div class="hero-actions"><a class="button" href={DOWNLOAD_PATH} download="fidret-agent-workflow-brief.md">Download the editable brief</a><a class="text-link" href="#contracts">Read the questions</a></div>
+      <p class="workflow-format">Markdown template · printable guide</p>
     </header>
 
     <div class="workflow-reading shell">
-      <aside class="workflow-index">
-        <nav aria-label="In this brief"><p>In this brief</p><ol>{contracts.map(contract => <li><a href={`#${contract.id}`}>{contract.title}</a></li>)}<li><a href="#review-cases">Review cases</a></li><li><a href="#decision">Human decision</a></li></ol></nav>
-        <p class="workflow-index-note">Five contracts from the accompanying article. An original planning synthesis, rather than a control standard.</p>
-      </aside>
-
+      <details class="workflow-index">
+        <summary>Brief contents</summary>
+        <nav aria-label="In this brief"><ol>{contracts.map(contract => <li><a href={`#${contract.id}`}>{contract.title}</a></li>)}<li><a href="#review-cases">Review cases</a></li><li><a href="#decision">Human decision</a></li></ol></nav>
+      </details>
       <div class="workflow-body">
         <section class="workflow-opening" id="contracts" aria-labelledby="contracts-title">
 
           <h2 id="contracts-title">Five contracts to define</h2>
-          <p>Choose one workflow and name its accountable human owner. Use the prompts below to prepare your own brief. Each example follows the same fictional, draft-only support investigation.</p>
+          <p id="specimen-title">The worked example follows a fictional agent that drafts a support reply for a person to review. Choose one workflow and name its accountable human owner.</p>
           <p>Keep the completed version in an approved workspace, with controlled references to sensitive evidence. The download contains blank responses and untested review cases for you to adapt.</p>
         </section>
 
@@ -53,7 +41,7 @@ const {piece} = Astro.props;
             <div class="workflow-contract-heading"><p class="workflow-contract-name">{contract.title}</p><h3 id={`${contract.id}-title`}>{contract.question}</h3></div>
             <ul class="workflow-prompts">{contract.prompts.map(prompt => <li>{prompt}</li>)}</ul>
             <p class="workflow-evidence"><span>Bring to the review</span>{contract.evidence}</p>
-            <details class="workflow-example"><summary>See the {contract.title.toLowerCase()} example</summary><div><p class="workflow-example-label">Fictional support investigation</p><p>{contract.example}</p></div></details>
+            <details class="workflow-example"><summary>See the {contract.title.toLowerCase()} example</summary><div><p>{contract.example}</p></div></details>
           </section>)}
         </div>
 

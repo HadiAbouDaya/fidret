@@ -1,24 +1,14 @@
-.workflow-hero { padding-block: 1.5rem clamp(4rem, 7vw, 7rem); }
-.workflow-back { margin-bottom: clamp(2.5rem, 5vw, 5rem); }
-.workflow-hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.workflow-hero { padding-block: 1rem clamp(1.5rem, 3vw, 2.5rem); }
+.workflow-back { margin-bottom: 1rem; }
 .workflow-hero h1 { font-size: clamp(2.5rem, 4.5vw, 4.5rem); max-width: 14ch; margin-bottom: 2rem; }
 .workflow-lead { font-size: clamp(1.125rem, 1.65vw, 1.375rem); line-height: 1.65; max-width: 45ch; margin-bottom: 2rem; }
 .workflow-format { color: var(--fd-muted); font-size: .8125rem; margin-top: 1rem; max-width: 55ch; }
-.workflow-specimen { padding: clamp(1.75rem, 3vw, 3rem);  }
-.workflow-specimen-label { color: var(--fd-sage); font-size: .8125rem; margin-bottom: 2rem; }
-.workflow-specimen h2 { font-size: clamp(1.875rem, 3vw, 3rem); line-height: 1.15; margin-bottom: 2.5rem; letter-spacing: -.045em; }
-.workflow-specimen dl { margin: 0; }
-.workflow-specimen dl > div { padding-block: .875rem; border-top: 1px solid var(--fd-rule); }
-.workflow-specimen dt { color: var(--fd-sage); font-size: .75rem; margin-bottom: .25rem; }
-.workflow-specimen dd { margin: 0; font-size: .875rem; line-height: 1.6; }
-.workflow-specimen > p:last-child { margin: 1.5rem 0 0; font-size: .75rem; color: var(--fd-sage); }
-.workflow-reading { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 2fr); gap: clamp(2.5rem, 8vw, 8rem); }
-.workflow-index nav { position: sticky; top: 2rem; }
-.workflow-index nav > p { font-size: .8125rem; color: var(--fd-muted); margin-bottom: 1rem; }
+.workflow-reading { max-width: 76ch; }
+.workflow-index { border-block: 1px solid var(--fd-rule); margin-bottom: 1.5rem; }
+.workflow-index > summary { min-height: 44px; padding: .65rem 0; font-weight: 600; cursor: pointer; color: var(--fd-forest); }
 .workflow-index ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fd-rule); }
 .workflow-index li { border-bottom: 1px solid var(--fd-rule); }
 .workflow-index li a { display: flex; align-items: center; min-height: 44px; padding-block: .3rem; font-size: .875rem; }
-.workflow-index-note { margin-top: 2rem; font-size: .8125rem; line-height: 1.7; color: var(--fd-muted); }
 .workflow-body { min-width: 0; }
 .workflow-body h2 { font-size: clamp(2rem, 3.4vw, 3.5rem); }
 .workflow-body > section > p { max-width: 64ch; }
@@ -36,7 +26,6 @@
 .workflow-example summary:hover { text-decoration: underline; text-underline-offset: .25em; }
 .workflow-example > div { padding: .5rem 1.25rem 1.5rem; }
 .workflow-example p { font-size: .9375rem; margin-bottom: 0; }
-.workflow-example .workflow-example-label { font-size: .75rem; margin-bottom: .5rem; color: var(--fd-forest); }
 .workflow-review { padding-block: 3.5rem; border-top: 1px solid var(--fd-control-border); }
 .workflow-checklist { margin: 2rem 0 1rem; padding: 0; border: 0; min-width: 0; }
 .workflow-checklist legend { font-size: .875rem; color: var(--fd-muted); padding: 0 0 1rem; }
@@ -59,16 +48,10 @@
 .workflow-colophon > a { flex-shrink: 0; }
 
 @media (max-width: 900px) {
-  .workflow-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 2rem; }
-  .workflow-reading { grid-template-columns: minmax(0, .6fr) minmax(0, 2fr); gap: 2rem; }
   .workflow-contract-heading { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
 }
 @media (max-width: 700px) {
-  .workflow-hero-grid, .workflow-reading { grid-template-columns: minmax(0, 1fr); }
-  .workflow-specimen { margin-top: 1rem; }
-  .workflow-index nav { position: static; }
   .workflow-index ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
-  .workflow-index-note { max-width: 56ch; }
   .workflow-contract { padding-block: 2rem; }
   .workflow-decisions > div { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .workflow-colophon { flex-direction: column; gap: 1rem; }
@@ -79,10 +62,10 @@
   body:has(.workflow-page) { background: #fff; }
   body:has(.workflow-page) > .site-header, body:has(.workflow-page) > .site-footer,
   body:has(.workflow-page) > .skip-link, .workflow-back, .workflow-index, .workflow-format,
-  .workflow-page .hero-actions, .workflow-example, .workflow-specimen, .workflow-colophon > a { display: none; }
+  .workflow-page .hero-actions, .workflow-example, .workflow-colophon > a { display: none; }
   .workflow-page .shell { max-width: none; padding-inline: 0; }
   .workflow-hero { padding: 0 0 1rem; }
-  .workflow-hero-grid, .workflow-reading { display: block; }
+  .workflow-reading { display: block; }
   .workflow-hero h1 { max-width: none; font: 500 26pt/1.1 Arial, sans-serif; margin-bottom: .75rem; letter-spacing: -.025em; }
   .workflow-hero h1 br { display: none; }
   .workflow-lead { max-width: none; font-size: 11pt; line-height: 1.45; margin-bottom: 0; }

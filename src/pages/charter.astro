@@ -20,17 +20,20 @@ const questions = [
   <main tabindex="-1" id="main" class="knowledge-page charter-page">
     <header class="knowledge-hero shell">
       <h1>Our charter</h1>
-      <div class="knowledge-hero-copy"><p class="knowledge-lead">Build a company whose expertise earns clients’ trust through sound judgment, useful work and reliable delivery.</p><p>Expertise develops through practice. Trust is earned through what people experience when working with us. These commitments set the standard for the company we’re building.</p></div>
+      <p class="knowledge-lead">Build a company whose expertise earns clients’ trust through sound judgment, useful work and reliable delivery.</p>
+      <p>Fidret means <em>Trust earned.</em> The name draws on the Latin <i lang="la">fīdere</i>, to trust or rely upon.</p>
     </header>
 
-    <section class="charter-purpose inverse" aria-labelledby="purpose-title"><div class="shell knowledge-split"><div><h2 id="purpose-title">What Fidret means</h2></div><div class="knowledge-prose"><p class="knowledge-lead">Fidret means <em>Trust earned.</em></p><p>The name is inspired by the Latin <i lang="la">fīdere</i>: to trust, or to rely upon. It expresses expertise that earns trust, and work people can depend on.</p></div></div></section>
+    <section class="charter-commitments shell" aria-labelledby="commitments-title">
+      <h2 id="commitments-title">Our commitments</h2>
+      <div class="charter-commitment-list">{commitments.map(item => <article><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
+    </section>
 
-    <section class="charter-commitments shell" aria-labelledby="commitments-title"><div class="knowledge-section-heading"><h2 id="commitments-title">Operating commitments</h2><p>Commitments guide choices and behavior. They are standards to be held to, rather than a list of outcomes already achieved.</p></div><div class="charter-commitment-list">{commitments.map(item => <article><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section>
+    <section class="charter-questions" aria-labelledby="questions-title"><div class="shell knowledge-split"><h2 id="questions-title">Before taking on work</h2><ul>{questions.map(question => <li>{question}</li>)}</ul></div></section>
 
-    <section class="charter-questions" aria-labelledby="questions-title"><div class="shell knowledge-split"><div><h2 id="questions-title">Questions before committing</h2><p>A decision to narrow the scope, seek a partner or stop can earn trust when the reasoning is clear.</p></div><ul>{questions.map(question => <li>{question}</li>)}</ul></div></section>
-
-    <section class="knowledge-split shell charter-direction" aria-labelledby="direction-title"><div><h2 id="direction-title">Physical AI as a first practice</h2></div><div class="knowledge-prose"><p>Physical AI is the first practice to develop. Fidret is the company; practices organize areas of expertise beneath it. A new technology, product or market must serve the same purpose and be justified on its own evidence.</p><p>The starting model combines understanding a client’s situation with hands-on technical work. The first target market, commercial offer and technical approach will be selected through discovery and demonstrated capability.</p><a class="text-link" href="/project/">See how the work connects</a></div></section>
-
-    <aside class="charter-colophon shell"><p>Public presentation of Fidret’s founding direction, established on 24 October 2026. Company commitments and developing practice direction are kept distinct from demonstrated results.</p><a class="text-link" href="/approach/">Read our approach</a></aside>
+    <section class="knowledge-split shell charter-direction" aria-labelledby="direction-title">
+      <h2 id="direction-title">Our first practice</h2><div><p>We’re developing our first practice in Physical AI. The experiments help us decide what to investigate. Choosing a market or offering a service will also require understanding who needs it.</p><a class="text-link" href="/project/">About Fidret</a></div>
+    </section>
+    <aside class="charter-colophon shell"><p>Founding charter established <time datetime="2026-10-24">24 October 2026</time>.</p><a class="text-link" href="/approach/">Read our approach</a></aside>
   </main>
 </SiteLayout>

@@ -54,15 +54,14 @@ const displayState = (state: string) => state.charAt(0).toUpperCase() + state.sl
       <div class="method-title-grid">
         <h1>Signal freshness: method and replay</h1>
         <div class="method-header-copy">
-          <p>A closer look at the software model: what it accepts, when it withholds a value, and what the fixed scenarios actually show.</p>
-          <p class="method-scope">Method and replay · Synthetic software experiment<br />Evidence captured <time datetime={sensorEvidenceCaptureDate}>29 October 2026</time></p>
+          <p>Five fixed scenarios compare a rule that checks the age of a reading with one that keeps the last arrival.</p>
+          <p class="method-scope">Synthetic software experiment · Results recorded <time datetime={sensorEvidenceCaptureDate}>29 October 2026</time></p>
         </div>
       </div>
     </header>
 
     <div class="method-body shell">
       <nav class="method-contents" aria-label="On this page">
-        <p>On this page</p>
         <a href="#question">The question</a>
         <a href="#contract">Model contract</a>
         <a href="#results">Observed results</a>
@@ -71,7 +70,7 @@ const displayState = (state: string) => state.charAt(0).toUpperCase() + state.sl
       </nav>
       <div class="method-content">
         <section class="method-section" id="question" aria-labelledby="question-title">
-          <h2 id="question-title">When should the latest accepted reading be exposed as current?</h2>
+          <h2 id="question-title">What makes a reading current?</h2>
           <p>A system can receive a packet whose observation is already old. It can also keep a once-useful value after its source falls silent. This experiment makes those cases explicit.</p>
           <p>It compares two software policies against the same invented scalar readings and scheduled time checks. The <strong>freshness model</strong> checks source age, timestamp order and recovery. The <strong>last-arrival baseline</strong> simply replaces its stored value on every arrival and offers it indefinitely.</p>
           <p>The baseline is deliberately limited. It represents one specific policy, rather than every alternative to this model. Neither policy is connected to equipment.</p>
@@ -102,7 +101,7 @@ const displayState = (state: string) => state.charAt(0).toUpperCase() + state.sl
         </figure>
 
         <section class="method-section" id="contract" aria-labelledby="contract-title">
-          <h2 id="contract-title">The full model contract.</h2>
+          <h2 id="contract-title">Model contract</h2>
           <p>The conditions are part of the experiment. Changing the clock model, deadline or recovery rule changes what the results mean.</p>
           <dl class="method-contract">
             <div>

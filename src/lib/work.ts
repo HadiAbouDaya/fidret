@@ -1,18 +1,16 @@
 /** Curated contributions. Lab-dependent entries exist only with their published parent. */
 export type Work = {
-  slug: string; title: string; kind: string; question: string; contribution: string;
+  slug: string; title: string; kind: string; contribution: string;
   finding: string; relevance: string; limit: string; artifact: string; artifactLabel: string;
   method: string; methodLabel: string; sourceSlug?: string; featured?: boolean;
   nextEvidence: string; preview: string; invitation: string;
-  scope: string; overviewLabel: string; explore: string;
+  scope: string;
 };
 
 export const workCatalogue: readonly Work[] = [
   {
-    scope: 'Invented inputs. No equipment tested.', overviewLabel: 'Explore the sensor experiment',
-    explore: 'Choose a recorded moment and see why the same reading can stop being useful.',
+    scope: 'Invented inputs. No equipment tested.',
     slug: 'signal-freshness', title: 'What happens when a machine trusts old information?', kind: 'Software experiment',
-    question: 'A reading can look ordinary even after updates stop. A decision based on it may no longer fit what is happening.',
     contribution: 'A small software rule that stops presenting old readings as current, with repeatable test scenarios and an interactive walkthrough.',
     finding: 'The checked software rule withholds expired values, preserves timestamp order and requires distinct fresh observations before recovery.',
     relevance: 'A useful starting point when a decision depends on information that can arrive late or stop arriving.',
@@ -24,10 +22,8 @@ export const workCatalogue: readonly Work[] = [
     featured: true, preview: 'signal-freshness',
   },
   {
-    scope: 'Fictional design and teaching model. No farm or equipment connected.', overviewLabel: 'Explore the farm model',
-    explore: 'Remove a water reservation, question a sensor reading or lose a connection. See which checks still matter.',
+    scope: 'Fictional design and teaching model. No farm or equipment connected.',
     slug: 'autonomous-farm', title: 'What if two farm jobs need the same water?', kind: 'Fictional farm model',
-    question: 'A field needs watering. Animals need drinking water too. A sensible plan must account for both.',
     contribution: 'A fictional farm design and a working teaching interface for exploring the checks before a proposed action.',
     finding: 'The model makes independent requirements visible: evidence, reserved resources, local checks and responsibilities that continue during an outage.',
     relevance: 'Explore a difficulty that appears wherever several activities share equipment or resources: a good plan for one job can get in the way of another.',
@@ -39,10 +35,8 @@ export const workCatalogue: readonly Work[] = [
     invitation: 'Do several jobs need the same equipment or resources? Tell us where they get in each other’s way. One example is enough.',
   },
   {
-    scope: 'Working software for Fidret’s own website, not a client case study.', overviewLabel: 'See how this site is built',
-    explore: 'Follow one article through publication and withdrawal, including its related pages and downloads.',
+    scope: 'Working software for Fidret’s own website, not a client case study.',
     slug: 'publishing-system', title: 'How do you keep a growing website consistent?', kind: 'Implemented publishing system',
-    question: 'One article can appear in several places. Changing it should not leave those pages telling different stories.',
     contribution: 'The working publishing system behind Fidret, connecting authored material, generated pages and automated release checks.',
     finding: 'Published content generates its own pages and discovery. Build tests exercise rejection, withdrawal and the boundary between public output and internal records.',
     relevance: 'Useful when a small team needs a maintainable technical publication, evidence showcase or knowledge interface that others can continue.',
@@ -54,10 +48,8 @@ export const workCatalogue: readonly Work[] = [
     featured: true, preview: 'publishing-system',
   },
   {
-    scope: 'Proposed architecture and teaching model. No autonomous delivery pipeline runs here.', overviewLabel: 'Explore the release example',
-    explore: 'Compare a proposed version with the version its tests cover. Then change the permission for the next step.',
+    scope: 'Proposed architecture and teaching model. No autonomous delivery pipeline runs here.',
     slug: 'ai-software-factory', title: 'The tests passed. Is this version ready?', kind: 'Software-delivery teaching model',
-    question: 'AI helps change a booking system. The tests pass, then one more edit lands. Do those results still apply?',
     contribution: 'A proposed software-delivery design and an interactive teaching workspace about checks, permission and recovery.',
     finding: 'Checks must match the software being considered. A matching result does not replace current permission or the need to establish what an earlier operation actually did.',
     relevance: 'Useful when reviewing how AI-assisted software work moves from a proposed change to a responsible release.',
@@ -69,10 +61,8 @@ export const workCatalogue: readonly Work[] = [
     invitation: 'Are you unsure what was checked before a software change went live? Tell us about one step you would like to understand better.',
   },
   {
-    scope: 'Research and planning tool. Completing the brief does not set up permissions or enforce rules.', overviewLabel: 'Explore the agent planning brief',
-    explore: 'Follow a fictional support-ticket example, then use the prompts to describe your own task.',
+    scope: 'Research and planning tool. Completing the brief does not set up permissions or enforce rules.',
     slug: 'agentic-company-harness', title: 'Which parts of a task should an AI agent handle?', kind: 'Research and planning brief',
-    question: 'Being allowed to draft a reply should not automatically mean being allowed to send it.',
     contribution: 'A researched explanation and an editable planning brief for one agent workflow, from its purpose to the point where a person takes over.',
     finding: 'Useful automation starts with a clear task, the information it needs, what it may do and who takes responsibility when something goes wrong.',
     relevance: 'Useful before connecting an agent to company knowledge, tools or consequential actions.',
