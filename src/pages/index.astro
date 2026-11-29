@@ -3,11 +3,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import ObservationField from '../components/ObservationField.astro';
 import SelectedWork from '../components/SelectedWork.astro';
 import ProjectInvitation from '../components/ProjectInvitation.astro';
-import { getPublishedPieces } from '../lib/lab';
+import { getPublishedPieces, ROBOTICS_GUIDE_SLUG } from '../lib/lab';
 import { visibleWork, workPath } from '../lib/work';
 import { hadiProfile } from '../lib/people';
 import '../styles/visitor.css';
-const works = visibleWork((await getPublishedPieces()).map(piece => piece.data.slug));
+const publishedSlugs = (await getPublishedPieces()).map(piece => piece.data.slug);
+const works = visibleWork(publishedSlugs);
 const selected = works.filter(work => ['signal-freshness', 'autonomous-farm'].includes(work.slug));
 const conversations = [
   { slug: 'signal-freshness', question: 'Information arrives late or is hard to trust.', label: 'Start with the sensor experiment' },
@@ -38,7 +39,10 @@ const conversations = [
         <div>
           <p>A sensor can report that a field is dry. Before a watering system acts, it also needs to know whether that reading is recent and whether the water is available.</p>
           <p>Systems that use information from the physical world to help people make decisions or operate equipment are part of what we call <strong>Physical AI</strong>. This is our first practice, explored through software experiments and system designs.</p>
-          <a class="text-link" href="/approach/">How we work through a question</a>
+          <div class="visitor-actions">
+            {publishedSlugs.includes(ROBOTICS_GUIDE_SLUG) && <a class="text-link" href={`/lab/${ROBOTICS_GUIDE_SLUG}/`}>Explore the robotics field guide</a>}
+            <a class="text-link" href="/approach/">How we work through a question</a>
+          </div>
         </div>
       </div>
     </section>

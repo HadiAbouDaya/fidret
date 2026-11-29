@@ -1,0 +1,115 @@
+---
+import RoboticsIllustration from './RoboticsIllustration.astro';
+
+const scenes = [
+  {
+    setting: 'Factory',
+    views: [
+      {
+        id: 'factory', label: 'Factory pilot', title: 'The right bracket in the right slot',
+        body: 'Each car needs its parts in a particular order. In a proof of concept at Mercedes-Benz plants in Germany and Hungary, a humanoid took metal brackets from supply bins and arranged them in trays. One AI model tracked the sequence while another guided the hands.',
+        detail: 'Google DeepMind reported 96% success on this task. That figure describes this pilot and its particular parts.',
+        caption: 'A bracket moves from a supply bin to a position in a tray.',
+        source: 'Google DeepMind’s factory report', url: 'https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/',
+        next: 'What if the part must fit a socket?',
+      },
+      {
+        id: 'factory-fit', label: 'Research benchmark', title: 'The difficult part is making contact',
+        body: 'It is easy to recognise a connector and still miss its socket. Pulling a plug out starts with the pieces aligned. Putting it back requires the robot to find that alignment as the surfaces meet.',
+        detail: 'In the REBOOT study, three control models averaged 56% success on removal and 16% on installation across nine paired tasks. The researchers used the same parts and fixtures for each pair.',
+        caption: 'Even a small sideways offset can stop a connector from seating.',
+        source: 'REBOOT precision-assembly study', url: 'https://arxiv.org/html/2609.22591v1',
+        next: 'Return to sorting brackets',
+      },
+    ],
+  },
+  {
+    setting: 'Warehouse',
+    views: [
+      {
+        id: 'warehouse', label: 'In use at selected sites', title: 'Making room on a crowded shelf',
+        body: 'Slide a book into a crowded shelf and you can feel when to stop pushing. Amazon’s Vulcan stowing system uses force feedback to make room for an item inside a fabric storage compartment.',
+        detail: 'Amazon describes training with physical data that included touch and force. It reports using the system in Spokane and Hamburg.',
+        caption: 'Contact with the stored items gives the tool information during a push.',
+        source: 'Amazon’s Vulcan field report', url: 'https://www.aboutamazon.com/news/operations/amazon-vulcan-robot-pick-stow-touch',
+        next: 'What if the requested item is buried?',
+      },
+      {
+        id: 'warehouse-pick', label: 'Fulfillment-center pilot', title: 'A visible corner may be too little to grip',
+        body: 'Vulcan’s picking system first checks whether it can reach the requested item. Amazon says that when too many other items obstruct it, a person handles the pick.',
+        detail: 'For a pick the robot can attempt, suction pressure helps it check its hold. Camera images help it track whether the contents of the compartment move as it pulls.',
+        caption: 'Other packages can block the gripper’s path to an item.',
+        source: 'Amazon Science on picking and stowing', url: 'https://www.amazon.science/blog/how-amazons-vulcan-robots-use-touch-to-plan-and-execute-motions',
+        next: 'Return to stowing an item',
+      },
+    ],
+  },
+  {
+    setting: 'Hospital',
+    views: [
+      {
+        id: 'hospital', label: 'In clinical use', title: 'Whose hands are moving the instrument?',
+        body: 'In the robotically assisted surgical systems described by the US FDA, the surgeon sits at a console, sees the operating field through a camera and controls the instruments on the bedside arms.',
+        detail: 'The surgeon supplies the judgement and directs each movement. The equipment lets those movements reach a confined space through small incisions.',
+        caption: 'A surgeon at a console directs the instruments at the bedside.',
+        source: 'FDA guide to surgical systems', url: 'https://www.fda.gov/medical-devices/surgery-devices/computer-assisted-surgical-systems',
+        next: 'How are researchers studying autonomy?',
+      },
+      {
+        id: 'hospital-learning', label: 'Laboratory research', title: 'Learning a sequence from a surgeon',
+        body: 'A research team trained a system on surgical demonstrations. One model selected the next task in words. A second model turned the instruction into instrument movements.',
+        detail: 'In the laboratory the robot completed one phase of surgery on eight gallbladders removed from pigs, including the steps of clipping and cutting tissue.',
+        caption: 'Recorded demonstrations feed a model that controls instruments in a laboratory.',
+        source: 'Kim and colleagues, Science Robotics', url: 'https://pubmed.ncbi.nlm.nih.gov/40632876/',
+        next: 'Return to the surgeon’s console',
+      },
+    ],
+  },
+  {
+    setting: 'Farm',
+    views: [
+      {
+        id: 'farm', label: 'Field trial', title: 'Finding a weed among crop seedlings',
+        body: 'In field trials on an organic farm in Germany, a camera looked down on rows of carrots and beetroot. A trained vision system distinguished weeds from crops so a laser could target individual weeds.',
+        detail: 'In the first beetroot pass, the system detected about 77% of weeds in the measured areas. As the crop grew, the camera’s view changed.',
+        caption: 'Five small weeds, shown in copper, are visible between the beetroot leaves in this overhead sketch.',
+        source: 'Czymmek and colleagues, field results §3.3', url: 'https://www.mdpi.com/2624-7402/8/4/133',
+        next: 'Look again after the leaves grow',
+      },
+      {
+        id: 'farm-canopy', label: 'Same field trial', title: 'A weed can disappear from the camera’s view',
+        body: 'On the second beetroot pass, larger crop leaves covered some smaller weeds. The system detected about 40% in the measured areas. A plant hidden under a leaf still matters to the field count.',
+        detail: 'The researchers also reported alignment problems. Their trial covered one field per crop during one growing season, so conditions elsewhere could yield different rates.',
+        caption: 'The weeds are in the same places. Broader beetroot leaves now hide two of them from view.',
+        source: 'Czymmek and colleagues, field results §3.3', url: 'https://www.mdpi.com/2624-7402/8/4/133',
+        next: 'Return to the earlier crop row',
+      },
+    ],
+  },
+] as const;
+---
+
+<section class="robotics-guide" id="field-guide" aria-labelledby="field-guide-title">
+  <h2 id="field-guide-title">Explore four settings</h2>
+  <nav class="rg-settings" aria-label="Robotics settings">
+    {scenes.map(({ setting, views }) => <a href={`#rg-${views[0].id}`}>{setting}</a>)}
+  </nav>
+  <div class="rg-plates">
+    {scenes.map(({setting, views}) => views.map((view, index) => (
+      <section class="rg-plate" id={`rg-${view.id}`} data-setting={views[0].id} aria-labelledby={`rg-heading-${view.id}`} tabindex="-1">
+        <figure class="rg-figure">
+          <RoboticsIllustration setting={views[0].id} alternate={index === 1} />
+          <figcaption>{view.caption}</figcaption>
+        </figure>
+        <div class="rg-copy">
+          <p class="rg-stage">{setting} <span aria-hidden="true">/</span> {view.label}</p>
+          <h3 id={`rg-heading-${view.id}`}>{view.title}</h3>
+          <p>{view.body}</p>
+          <p>{view.detail}</p>
+          <a class="rg-compare" href={`#rg-${views[index === 0 ? 1 : 0].id}`}>{view.next}<span aria-hidden="true">{index === 0 ? '→' : '↩'}</span></a>
+          <a class="rg-source" href={view.url}>{view.source}</a>
+        </div>
+      </section>
+    )))}
+  </div>
+</section>

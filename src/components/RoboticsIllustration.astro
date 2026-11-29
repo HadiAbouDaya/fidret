@@ -1,0 +1,126 @@
+---
+interface Props {
+  setting: 'factory' | 'warehouse' | 'hospital' | 'farm';
+  alternate: boolean;
+}
+const { setting, alternate } = Astro.props;
+const plants = [[60, 62, -18], [152, 78, 26], [252, 56, -6], [88, 173, 5], [186, 180, 18], [289, 163, 25]];
+const weeds = [[112, 80, 0.9], [136, 53, 0.5], [61, 152, 0.5], [213, 162, 0.68], [265, 177, 0.8]];
+---
+<svg class="rg-drawing" viewBox="0 0 350 232" aria-hidden="true" focusable="false" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  {setting === 'factory' && !alternate && (
+    <g>
+      <!-- Tray and supply bin, with the loose brackets visible above the front rim. -->
+      <path class="rg-surface" d="m19 154 57-26 66 26-55 30z"/>
+      <g class="rg-part" stroke-width="3">
+        <path d="m52 151 14-5 4 6 13-5 5 5-22 9-4-6-6 2z"/>
+        <path d="m78 143 11-5 11 8 10-4 7 4-18 8-9-7-7 3z"/>
+      </g>
+      <path class="rg-metal" d="m19 154 68 30 55-30-4 27-51 29-63-28z"/>
+      <path class="rg-line" d="m87 184 0 26"/>
+      <path class="rg-surface" d="m193 160 47-24 83 31-47 29z"/>
+      <path class="rg-metal" d="m193 160 83 36 47-29v10l-47 28-83-35z"/>
+      <g class="rg-line" stroke-width="1.8"><path d="m209 159 13-7 18 7-13 7z m25 10 13-7 18 7-13 7z m26 11 13-8 18 8-14 8z"/></g>
+      <path class="rg-guide-line" d="M109 129Q162 78 227 150"/>
+      <!-- An angled wrist ends at the isolated bracket, not at the tray. -->
+      <path class="rg-metal" d="m123 18 19-8 49 43-13 15z"/>
+      <circle class="rg-surface" cx="184" cy="61" r="15"/>
+      <path class="rg-metal" d="m179 70 17-3 12 31-16 6z"/>
+      <path class="rg-line" d="m191 100-7 7 6 14m18-23 10 4 5 12"/>
+      <path class="rg-part" d="m187 122 13-5 4 5 15-6 4 7-24 10-5-7-5 3z"/>
+    </g>
+  )}
+  {setting === 'factory' && alternate && (
+    <g>
+      <!-- Enlarged cross section of a plug, its axis and an offset socket. -->
+      <path class="rg-line" d="M120 8v26m14-26v26m14-26v26"/>
+      <path class="rg-metal" d="M104 34h61v20l-7 9v23h-46V63l-8-9z"/>
+      <path class="rg-part" d="M113 86h44v38l-5 7h-34l-5-7z"/>
+      <path class="rg-fine" d="M124 91v30m11-30v30m11-30v30"/>
+      <path class="rg-guide-line" d="M135 132v48m30-48v62"/>
+      <path class="rg-line" d="M55 208v-61h89v41h42v-41h103v61z"/>
+      <path class="rg-surface" d="M55 208v-61h89v9H66v43h212v-43h-92v-9h103v61z"/>
+      <path class="rg-motion" d="M135 139h30m-6-4 6 4-6 4"/>
+    </g>
+  )}
+  {setting === 'warehouse' && (
+    <g>
+      <!-- An open fabric cubby; the scenario changes which item can be reached. -->
+      <path class="rg-surface" d="M125 44h191v143H125z"/>
+      <path class="rg-fine" d="m132 51 22 19h133l22-19m-155 19v88l-22 22m155-110v88l22 22m-155-22h133"/>
+      <path class="rg-line" d="M125 187h191m-191 9h191"/>
+      <path class="rg-metal" d="m232 94 25-10 28 10v60l-26 12-27-12z"/>
+      <path class="rg-fine" d="m232 94 27 11 26-11m-26 11v61"/>
+      {alternate ? (
+        <g>
+          <path class="rg-part" d="m177 90 22-9 26 11v58l-20 11-28-12z"/>
+          <path class="rg-metal" d="m144 108 29-12 34 11v57l-28 12-35-12z"/>
+          <path class="rg-fine" d="m144 108 35 12 28-13m-28 13v56"/>
+          <path class="rg-metal" d="m203 134 23-11 24 9v33l-22 11-25-11z"/>
+          <path class="rg-guide-line" d="M35 145 135 125"/>
+          <path class="rg-motion" d="m128 119 10 5-7 10"/>
+        </g>
+      ) : (
+        <g>
+          <path class="rg-part" d="m161 111 24-9 25 10v50l-24 12-25-11z"/>
+          <path class="rg-fine" d="m161 111 25 10 24-9m-24 9v53"/>
+          <path class="rg-metal" d="m23 104 31-8 40 14-2 27-38 8-31-16z"/>
+          <path class="rg-line" d="m92 115 58 13 12-5v13l-13 7-58-14"/>
+          <path class="rg-motion" d="m166 92 31 2m-7-6 7 6-8 5"/>
+          <path class="rg-fine" d="m154 109 4 5m-7-2 5 6"/>
+        </g>
+      )}
+    </g>
+  )}
+  {setting === 'hospital' && !alternate && (
+    <g>
+      <!-- Console, operator and bedside instrument shown schematically. -->
+      <path class="rg-metal" d="m60 88 65-25 12 17-64 27zm11 18 10 24 57-20-6-23"/>
+      <path class="rg-line" d="m87 125-9 57m44-64 18 59M67 187h86"/>
+      <circle class="rg-surface" cx="51" cy="78" r="12"/>
+      <path class="rg-line" stroke-width="3" d="m44 94-11 26 2 29 23 4 12 28m-28-77 16 21 19-4"/>
+      <path class="rg-guide-line" d="M142 99q29-18 57-9"/>
+      <path class="rg-metal" d="m211 46 11-6 30 38-12 7z"/>
+      <circle class="rg-surface" cx="247" cy="80" r="9"/>
+      <path class="rg-metal" d="m248 88 8-5 21 22-9 8z"/>
+      <path class="rg-line" d="m269 112-19 28m25-26-18 29"/>
+      <path class="rg-part" d="m250 140-4 11m11-8-9 9"/>
+      <path class="rg-metal" d="M181 160h131v10H181z"/>
+      <path class="rg-line" d="M198 171v22m95-22v22"/>
+    </g>
+  )}
+  {setting === 'hospital' && alternate && (
+    <g>
+      <!-- A recorded demonstration and instrument motion on the laboratory rig. -->
+      <path class="rg-metal" d="M34 60h102v83H34z"/>
+      <path class="rg-line" d="M43 69h84v54H43zm0 63h50m5 0h12"/>
+      <path class="rg-line" d="m51 77 28 29m33-29-23 28"/>
+      <path class="rg-part" d="m79 106 4 5 5-5"/>
+      <path class="rg-guide-line" d="M145 100h39"/>
+      <path class="rg-motion" d="m176 94 8 6-8 6"/>
+      <path class="rg-metal" d="m196 53 8-4 33 66-8 4zm101-5 8 5-43 67-7-5z"/>
+      <path class="rg-line" d="m233 119 9 20m16-20-11 20"/>
+      <path class="rg-surface" d="M188 160q27-29 49-21t57 21l-10 15h-87z"/>
+      <path class="rg-part" d="M233 147q13-5 24 3"/>
+      <path class="rg-line" d="M174 178h135"/>
+    </g>
+  )}
+  {setting === 'farm' && (
+    <g>
+      <!-- The identical weed positions sit underneath the broad leaves on the second pass. -->
+      <g class="rg-soil"><path d="M23 31q129 16 303-2M21 114q156 17 306 2M24 202q125 15 303-1"/></g>
+      {weeds.map(([x,y,size]) => (
+        <g transform={`translate(${x} ${y}) scale(${size})`} class="rg-weed">
+          <path d="M0 0q-18-13-14-16Q-1-16 0 0q6-20 15-17Q15-5 0 0q15-1 15 6Q5 11 0 0z"/>
+        </g>
+      ))}
+      {plants.map(([x,y,angle]) => (
+        <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${alternate ? 1.24 : 0.64})`}>
+          <path class="rg-leaf" d="M0 0Q-25 2-32-22Q-14-30 0 0z M0 0Q-4-22 18-40Q30-16 0 0z M0 0Q24-18 42-8Q37 12 0 0z M0 0Q14 10 5 28Q-7 21 0 0z"/>
+          <path class="rg-fine" d="m-24-17 24 17 16-29M0 0l33-6M0 0l5 21"/>
+        </g>
+      ))}
+      <g class="rg-line"><path d="M28 49V25h25m244 0h24v24m0 135v24h-24m-244 0H28v-24"/></g>
+    </g>
+  )}
+</svg>

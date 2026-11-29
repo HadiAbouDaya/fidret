@@ -44,6 +44,30 @@ function writePiece(root, slug, { status = 'published', authors = ['elie', 'hadi
   writeFileSync(join(root, 'lab/pieces', `${slug}.md`), `---\n${frontmatter}\n---\n\n${body}`);
 }
 
+test('robotics guide and Home entry follow the published article', () => {
+  const root = fixture();
+  const slug = 'robotics-field-guide';
+  const href = `/lab/${slug}/`;
+  const home = join(root, 'website/index.html');
+  const guide = join(root, 'website', href, 'index.html');
+  writePiece(root, slug);
+  let result = build(root);
+  assert.equal(result.status, 0, result.output);
+  assert.ok(readFileSync(home, 'utf8').includes(`href="${href}"`));
+  assert.ok(readFileSync(guide, 'utf8').includes('id="field-guide"'));
+  for (const route of ['lab/index.html', 'llms.txt', 'sitemap.xml']) {
+    assert.ok(readFileSync(join(root, 'website', route), 'utf8').includes(href));
+  }
+
+  writePiece(root, slug, { status: 'draft' });
+  result = build(root);
+  assert.equal(result.status, 0, result.output);
+  assert.equal(existsSync(guide), false);
+  for (const route of ['index.html', 'lab/index.html', 'llms.txt', 'sitemap.xml']) {
+    assert.equal(readFileSync(join(root, 'website', route), 'utf8').includes(href), false);
+  }
+});
+
 test('actual Astro builds publish only complete pieces with ordered credit and safe rendering; withdrawal removes output', () => {
   const root = fixture();
   mkdirSync(join(root, 'public/lab-assets'), { recursive: true });
