@@ -1,11 +1,11 @@
 # Robotics field guide and international research
 
-- Status: active
+- Status: done
 - Human owner: Hadi Abou Daya
 - Agent or harness: Codex
 - Branch: hadi/robotics-economies-research
 - Updated: 2026-11-29
-- Verification status: partial
+- Verification status: passed
 - AI-DLC: 1
 
 ## Purpose
@@ -102,9 +102,9 @@ Examples beyond factory automation: compare surgeon-directed instrument motion, 
 - Profile: feature
 - Depth: Standard
 - Rationale: Deliver the approved illustrated field guide through the existing static publishing path.
-- Current phase: operation
+- Current phase: complete
 - Gate basis: Hadi approved the field guide and authorized publication after review.
-- Operation status: Protected PR, automatic production build and direct live checks planned.
+- Operation status: Published and directly verified on fidret.com on 29 November 2026.
 
 | Stages | Disposition | Evidence or reason |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ Examples beyond factory automation: compare surgeon-directed instrument motion, 
 | feasibility, approval-handoff, practices-discovery, requirements-analysis, reverse-engineering, delivery-planning, domain-design, units-generation, user-stories, nfr-requirements | complete | Hadi approved the field guide. Tasks cover four settings, country roles, evidence maturity, source review and accessible reading. |
 | rough-mockups, refined-mockups, functional-design, nfr-design, code-generation, build-and-test, performance-validation, feedback-optimization | complete | Actual responsive renders, independent fact-check and editorial corrections reviewed. |
 | contract-design, infrastructure-design, ci-pipeline, deployment-pipeline, environment-provisioning, observability-setup, incident-response | skipped | Existing Astro, GitHub checks and Cloudflare delivery cover the release. No new infrastructure. |
-| deployment-execution | active | Release through main and verify the deployed content and discovery routes. |
+| deployment-execution | complete | Protected release merged, Cloudflare Pages published, and production rendering, interaction and discovery were verified. |
 
 ## Traceability
 
@@ -122,7 +122,7 @@ Examples beyond factory automation: compare surgeon-directed instrument motion, 
 | A2 | Technical evidence and economic studies above | Compared a field deployment, an industry pilot, a multisite preprint, labor studies and a replication. | pass |
 | A3 | Field guide in Decisions | Hadi approved the field guide before authoring. | pass |
 | A4 | Published article and four-setting guide | Chromium and WebKit reading paths, no-JS history, draft withdrawal, accessible keyboard navigation and print checked. | pass |
-| A5 | Independent review and publication | Independent factual and editorial review passed. Exact-head remote checks and production verification follow. | pending |
+| A5 | Independent review and publication | Independent factual and editorial review, exact-head required checks and direct production verification passed. | pass |
 
 ## Verification
 
@@ -132,12 +132,16 @@ Production-shaped build generated 30 pages. The local deployment gate passed (68
 
 An independent AI reviewer checked the published text and eight scenes against the original papers, operator reports and data releases. Revisions clarified Spanish manufacturers’ previous sourcing, the hospital experiment on eight ex vivo specimens and the status of the warehouse example. The review also led to a shorter opening and the late-season farm drawing now obscures the same weeds visible in the earlier scene. The reviewer rechecked the final reading experience and reported no outstanding substantive findings. Human engagement and clinical or equipment performance were not tested by Fidret.
 
+[PR 75](https://github.com/HadiAbouDaya/fidret/pull/75) merged the reviewed head `8ce6b4f` into main as `9d7b7fc` after foundation, runtime-bootstrap and seo-geo passed. GitHub reported a clean, mergeable head with no outstanding reviews or threads. Cloudflare Pages published [deployment 3b28bed6](https://3b28bed6.fidret.pages.dev) for that merge.
+
+On the custom domain, the guide, its sources and its five stylesheets matched the locally verified build bytes. The homepage, Lab, author page, sitemap and llms.txt linked the guide. At 320 CSS pixels with JavaScript disabled, Chromium opened every setting and alternate scene by keyboard. Reload preserved each alternate view, Back restored the first view, and print exposed all eight. The [published guide](https://fidret.com/lab/robotics-field-guide/) and [source notes](https://fidret.com/lab/robotics-field-guide/sources/) returned HTTP 200.
+
 ## Handoff
 
-- Checkpoint: Field guide built, independently reviewed, revised and locally verified.
-- Remaining work: Protected PR checks, merge and direct production verification.
-- Next action: Verify the release head and review state, merge after checks, and check production.
+- Checkpoint: Field guide built, independently reviewed, revised, released and verified live.
+- Remaining work: All five acceptance criteria complete.
+- Next action: None for this release.
 - Blockers: None.
 - Acceptance basis: Hadi approved building and publishing the reviewed guide.
-- Publication: Public-ready source on the task branch. The public URL needs verification after merge.
-- Last verified: 2026-11-29 against the linked releases, papers and operating reports.
+- Publication: Task branch pushed, reviewed feature merged in PR 75, automatic Cloudflare release and custom-domain checks passed. This handoff records the completed release.
+- Last verified: 2026-11-29, public build for main commit `9d7b7fc`, against the source and interaction checks above.
