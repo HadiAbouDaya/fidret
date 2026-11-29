@@ -10,7 +10,7 @@
 
 ## Purpose
 
-Establish what physical AI can change on a shift and who can gain or lose across a supply chain. Hadi requested research and agreement on the takeaway before writing the website section or building a Lab.
+Explain where robotics is used, what AI currently enables and where research is heading. Hadi requested research and agreement on the takeaway before writing the website section or building a Lab.
 
 ## Scope
 
@@ -25,13 +25,13 @@ Research checkpoint and proposed learning experience for the [physical AI practi
 
 ## Plan
 
-Compare evidence at the levels of the task, factory, worker and trading partner. Present a single interaction that connects them. Revisit the scope with Hadi after the discussion.
+Compare evidence at the levels of the task, factory, worker and trading partner. Use representative applications and label the maturity of each example. Revisit the scope with Hadi after the discussion.
 
 ## Acceptance criteria
 
 - A1: Date the adoption measures, identify leaders by metric and distinguish deployed robots from AI-specific evidence.
 - A2: Explain what AI changes, the strength of the evidence, and why jobs and trade can move in different directions.
-- A3: Present a reader interaction and obtain Hadi's decision on the proposed conclusion before writing the section.
+- A3: Present an informational field-guide concept and obtain Hadi's decision on the proposed conclusion before writing the section.
 
 ## Research evidence as of 29 November 2026
 
@@ -88,11 +88,11 @@ Hadi asked for depth that shows a specialist's judgment. The following cases sup
 
 ## Decisions
 
-Proposed for Hadi's discussion: AI can make robots useful when physical work varies. Who benefits depends on sustained performance, who supplies and services the system, which tasks people can move into, and whether customers buy more output.
+Hadi clarified the editorial purpose on 29 November 2026. Give readers an accessible account of robotics, the present state of AI in the field and its likely direction. The earlier purchasing exercise is superseded. Use the technical evidence above to explain capabilities. Keep geographic and economic context proportionate to the field guide.
 
-Proposed interaction: follow one tray of components from an overseas supplier to an assembly line. Predict what happens with aligned parts, change to a mixed bin, and choose fixed automation, an AI-assisted arm or manual handling. A worked shift exposes accepted trays, minutes waiting for help and human work. Switch between a factory that already kits loose components and one that imports completed trays. Vary customer demand independently, and replay the change from the perspective of the supplier and operator. For example, an assumed order of 100 trays with two components each means 200 components. An order of 125 means 250. Moving tray preparation to the customer affects a separate service contract even with component demand held constant. Keep teaching assumptions editable or visible and empirical country measures dated separately. No correlation between a country's observed robot density and the scenario's assigned operating parameters is assumed.
+Proposed takeaway for agreement: specialized robots already do substantial work. AI is expanding how robots learn tasks, interpret unfamiliar scenes and adjust movements using physical feedback. Reliable transfer across objects, environments and robot bodies is the open research question. Proposed presentation: an illustrated field guide that readers can explore by application, with dated examples marked in everyday use, being piloted or under research.
 
-Editorial refinement for discussion: open on a failed withdrawal or a missed delivery. Ask the reader to diagnose it before buying an upgrade. Then repeat at fleet scale and follow the integration invoice and customer order across borders. Keep the physical sequence, assistance requirements and origin of additional demand inspectable. Compare a low-cost guide and a learned controller on matched orders with the same mix of parts and bin fill levels. Record every request, assistance duration, damaged part, accepted tray and minute the downstream line waits. Mark these as proposed tests. A guide that matches the learned controller on accepted trays per paid hour at lower cost would change the investment recommendation. The previous broad survey can provide the country and research context for each choice.
+Examples beyond factory automation: compare surgeon-directed instrument motion, mobile robots carrying loads, and experimental crop recognition in the field. Explain how roles differ for the operator and for software. Human-video research offers a concrete direction: ORION inferred sequences of relationships among objects from a demonstration, allowing a robot to reproduce the task in the studied settings. The evidence supports a research direction under specified conditions. [FDA guide to computer-assisted surgery](https://www.fda.gov/medical-devices/surgery-devices/computer-assisted-surgical-systems) · [Agriculture field trials](https://www.mdpi.com/2624-7402/8/4/133) · [ORION research](https://doi.org/10.1007/s10514-026-10253-8)
 
 ## AI-DLC
 
@@ -106,7 +106,7 @@ Editorial refinement for discussion: open on a failed withdrawal or a missed del
 | Stages | Disposition | Evidence or reason |
 | --- | --- | --- |
 | state-init, workspace-detection, workspace-scaffold, intent-capture, scope-definition, market-research, team-formation | complete | Inspected the existing Lab and divided primary-source research across technology, geography and economic effects. |
-| feasibility, approval-handoff | active | The proposed teaching sequence awaits Hadi's decision. |
+| feasibility, approval-handoff | active | The informational direction is clear. The proposed reader takeaway awaits discussion. |
 | rough-mockups, contract-design, delivery-planning, domain-design, practices-discovery, refined-mockups, requirements-analysis, reverse-engineering, units-generation, user-stories, build-and-test, ci-pipeline, code-generation, functional-design, infrastructure-design, nfr-design, nfr-requirements | deferred | Revisit proportionately after agreement on the reader takeaway. |
 | deployment-execution, deployment-pipeline, environment-provisioning, feedback-optimization, incident-response, observability-setup, performance-validation | skipped | Publication and operation are outside this research checkpoint. |
 
@@ -116,7 +116,7 @@ Editorial refinement for discussion: open on a failed withdrawal or a missed del
 | --- | --- | --- | --- |
 | A1 | Adoption evidence above | Cross-checked the 2026 industrial and service releases, November density release and Japanese shipment denominator. | pass |
 | A2 | Technical evidence and economic studies above | Compared a field deployment, an industry pilot, a multisite preprint, labor studies and a replication. | pass |
-| A3 | Proposed interaction in Decisions | Discussion scenario prepared. Hadi's response is pending. | pending |
+| A3 | Field guide in Decisions | Informational scope confirmed. The proposed takeaway awaits agreement. | pending |
 
 ## Verification
 
@@ -124,9 +124,9 @@ The repository gate `sh scripts/check_deployment.sh` passed with the pinned depe
 
 ## Handoff
 
-- Checkpoint: Deeper engineering and economic evidence added after Hadi requested a more specialist analysis. Revised concept awaits discussion.
+- Checkpoint: Research available. Hadi clarified the informational direction. The proposed field-guide takeaway awaits discussion.
 - Remaining work: Review and agree the conclusion before authoring the section and Lab.
-- Next action: Hadi can accept or revise the proposed emphasis on task performance and how economic gains are distributed.
+- Next action: Discuss the conclusion about established applications, adaptive capabilities and transfer to unfamiliar settings.
 - Blockers: Hadi's editorial decision for website work.
 - Acceptance basis: Research requested. Conclusion proposed.
 - Publication: Local research checkpoint only.
