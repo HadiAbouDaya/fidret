@@ -7,7 +7,8 @@ export type ArticleMetadata = {headline:string; authors:string[]; published:stri
 export const absolute = (path:string) => new URL(path, SITE_URL).href;
 
 const PREVIEWS: {prefix:string; file:string; alt:string}[] = [
-  {prefix:'/explorations/signal-freshness/',file:'signal-freshness.png',alt:'When is a signal too old? Software experiment on sensor freshness and recovery.'},
+  {prefix:'/lab/robotics-field-guide/',file:'robotics-field-guide.png',alt:'How AI is changing robotics in 2026. Illustrated field guide covering factory, warehouse, hospital and farm settings.'},
+  {prefix:'/explorations/signal-freshness/',file:'signal-freshness.png',alt:'When is a signal too old to use? Software experiment on source-time expiry, delayed packets and recovery.'},
   {prefix:'/lab/autonomous-farm/',file:'autonomous-farm.png',alt:'Autonomous farm interactive policy workspace from Fidret Lab.'},
   {prefix:'/lab/ai-software-factory/',file:'ai-software-factory.png',alt:'AI software factory interactive release workspace from Fidret Lab.'},
   {prefix:'/lab/agentic-company-harness/',file:'agentic-company-harness.png',alt:'Agent authority boundary interactive bench from Fidret Lab.'},
@@ -18,7 +19,7 @@ export function socialPreview(canonical: string) {
   const match = PREVIEWS.find(entry => path.startsWith(entry.prefix));
   return match
     ? {url:absolute(`/social/${match.file}`),alt:match.alt}
-    : {url:SOCIAL_IMAGE,alt:'Fidret. Trust earned. Engineering, Physical AI and interactive experiments.'};
+    : {url:SOCIAL_IMAGE,alt:'Fidret. Trust earned. Developing a Physical AI practice.'};
 }
 
 function personNode(author: {name:string; url:string}, orgId: string) {
@@ -29,7 +30,12 @@ function personNode(author: {name:string; url:string}, orgId: string) {
     '@id':`${url}#person`,
     name:author.name,
     url,
-    ...(isHadi ? {jobTitle:hadiProfile.role, worksFor:{'@id':orgId}, sameAs:[hadiProfile.source]} : {}),
+    ...(isHadi ? {
+      jobTitle:hadiProfile.role,
+      description:hadiProfile.background,
+      worksFor:{'@id':orgId},
+      sameAs:[hadiProfile.source],
+    } : {}),
   };
 }
 
@@ -50,8 +56,9 @@ export function searchGraph(canonical:string, title:string, description:string, 
     ...((path.startsWith('/lab/') && path !== '/lab/') || path.startsWith('/explorations/') ? [{name:'Fidret Lab',item:`${SITE_URL}/lab/`}] : []),
     {name:title.split(' | ')[0]!,item:canonical},
   ];
+  const pageType = person ? 'ProfilePage' : path === '/lab/' ? 'CollectionPage' : path === '/contact/' ? 'ContactPage' : 'WebPage';
   const page = {
-    '@type':person?'ProfilePage':path==='/lab/'?'CollectionPage':'WebPage',
+    '@type':pageType,
     '@id':`${canonical}#webpage`,
     url:canonical,
     name:title,

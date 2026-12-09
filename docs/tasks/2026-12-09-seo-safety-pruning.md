@@ -1,11 +1,11 @@
 # SEO/GEO safety pruning and interactive focus
 
-- Status: done
+- Status: review
 - Human owner: Hadi Abou Daya
 - Agent or harness: Antigravity (Gemini)
 - Branch: hadi/seo-safety-pruning
-- Updated: 2026-12-09
-- Verification status: passed
+- Updated: 2026-12-10
+- Verification status: partial
 - AI-DLC: 1
 
 ## Purpose
@@ -49,9 +49,9 @@ Protect `fidret.com`'s search and AI-search standing against Google's Scaled Con
 - Profile: refactor
 - Depth: Standard
 - Rationale: Restructuring an existing static Astro website to eliminate thin/AI-slop routes while preserving interactive visitor craft fits `refactor` at `Standard` depth; research, architecture contracts, code/test updates and foundation checks apply, while new cloud infrastructure, team formation and live deployment execution are skipped as out of scope.
-- Current phase: complete
-- Gate basis: Hadi's explicit request on 2026-12-09 authorizing deep SEO/AI-slop pruning and delegating the SEO/GEO + interactive architecture with `https://hadi.aboudaya.com/contact/`.
-- Operation status: Implemented and verified locally on branch `hadi/seo-safety-pruning`; remote push, PR, merge and live Cloudflare Pages verification remain separate steps.
+- Current phase: operation
+- Gate basis: Hadi's explicit request on 2026-12-09/10 authorizing deep SEO/AI-slop pruning, PR review, fixes, merge and deployment while retaining `https://hadi.aboudaya.com/contact/`.
+- Operation status: PR #81 opened on `hadi/seo-safety-pruning`; addressed all independent SEO/copy and code/UX/security review findings and Chromium Back-button focus repair; pushing fixes for final GitHub Actions `foundation`, `runtime-bootstrap` and `seo-geo` verification before merge.
 
 | Stages | Disposition | Evidence or reason |
 | --- | --- | --- |
@@ -93,10 +93,10 @@ Protect `fidret.com`'s search and AI-search standing against Google's Scaled Con
 
 ## Handoff
 
-- Checkpoint: Full SEO/GEO safety pruning and two-layer interactive architecture implemented and verified locally on `hadi/seo-safety-pruning`.
-- Remaining work: None for local implementation; optional PR/push/merge and post-deploy Cloudflare/Search Console verification.
-- Next action: Review diff, commit on `hadi/seo-safety-pruning`, push/open PR so GitHub Actions runs `foundation` (including Chromium browser regressions), `runtime-bootstrap` and `seo-geo`, then merge to `main` and verify live `https://fidret.com`.
+- Checkpoint: PR #81 opened and updated with fixes from both independent reviews (corrected Signal Freshness replay count to 8 expired values / 2 rollbacks with Python parity test, added `robotics-field-guide.png` and regenerated all social previews, restored `previousFocus`/`rAF` Back-button focus repair and per-control click binding in `lab-experience.js`, fixed CSS polish regressions, hardened `_redirects`/`X-Robots-Tag`/`NOINDEX_HTML_ROUTES` validators, and synchronized docs).
+- Remaining work: Confirm green GitHub Actions checks (`foundation`, `runtime-bootstrap`, `seo-geo`) on updated PR #81 head, merge to `main`, and verify live Cloudflare Pages deployment.
+- Next action: Push review fixes to `hadi/seo-safety-pruning` and verify required GitHub checks before merging PR #81.
 - Blockers: None.
-- Acceptance basis: Hadi's explicit request on 2026-12-09 delegating the SEO/GEO and interactive visitor architecture while retaining `https://hadi.aboudaya.com/contact/`.
-- Publication: Local changes on branch `hadi/seo-safety-pruning`; not yet pushed, merged or deployed.
-- Last verified: 2026-12-09 (`sh scripts/check_deployment.sh` passed; Playwright browser suite and live production headers/redirects pending GitHub CI and Cloudflare Pages deploy).
+- Acceptance basis: Hadi's explicit request on 2026-12-09/10 to open a PR, perform a full review, fix findings and deploy once full review and checks pass.
+- Publication: PR #81 (`https://github.com/HadiAbouDaya/fidret/pull/81`) open on `hadi/seo-safety-pruning`; review fixes ready to push; not yet merged or deployed.
+- Last verified: 2026-12-10 (`sh scripts/check_deployment.sh` re-run after review fixes; Chromium browser suite pending updated GitHub CI run).

@@ -82,9 +82,12 @@ button, input, select, textarea { font: inherit; }
 .section-context { margin-bottom: 1.75rem; color: var(--fd-muted); font-size: .875rem; }
 .section-intro { font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.6; letter-spacing: -.025em; }
 .inverse { --fd-bg: var(--fd-forest); --fd-text: var(--fd-ivory); --fd-heading: var(--fd-ivory); --fd-muted: var(--fd-sage); --fd-rule: #547064; --fd-control-border: var(--fd-sage); --fd-link: var(--fd-ivory); --fd-focus: var(--fd-ivory); --fd-action-bg: var(--fd-ivory); --fd-action-text: var(--fd-forest); --fd-action-hover: var(--fd-sage); background: var(--fd-bg); color: var(--fd-text); }
+.inverse .brand-period { color: #efb597; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.75rem; }
 .site-footer { border-top: 1px solid var(--fd-rule); padding-block: 1rem; }
-.footer-content { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; }
+.footer-content { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; }
+.footer-brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+.footer-brand p { margin: 0; font-size: .875rem; color: var(--fd-muted); }
 .footer-wordmark { font-size: 1.5rem; }
 .footer-content nav { font-size: .875rem; }
 @media (max-width: 760px) {

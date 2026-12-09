@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { walkthroughMoments, walkthroughSchedule, walkthroughTimeout } from '../src/lib/signal-walkthrough.ts';
 
@@ -60,4 +61,26 @@ test('walkthrough includes the timeout boundary and withholds both recovery cand
       assert.equal(moment.expected.currentValue, null);
     }
   }
+});
+
+test('signal-freshness page replay summary matches experiments.sensor_freshness.replay_all()', () => {
+  const summary = spawnSync('python3', ['-c', `
+import json
+from experiments.sensor_freshness.replay import replay_all
+scenarios = replay_all()['scenarios'].values()
+print(json.dumps({
+    'scenarios': len(scenarios),
+    'points': sum(s['summary']['observations'] for s in scenarios),
+    'guarded_invalid': sum(s['summary']['guarded_age_invalid'] for s in scenarios),
+    'baseline_invalid': sum(s['summary']['baseline_age_invalid'] for s in scenarios),
+    'rollbacks': sum(s['summary']['baseline_timestamp_rollbacks'] for s in scenarios),
+}))
+`], { cwd: new URL('..', import.meta.url), encoding: 'utf8' });
+  assert.equal(summary.status, 0, summary.stderr);
+  const totals = JSON.parse(summary.stdout) as Record<string, number>;
+  assert.deepEqual(totals, { scenarios: 5, points: 33, guarded_invalid: 0, baseline_invalid: 8, rollbacks: 2 });
+  const page = readFileSync(new URL('../src/pages/explorations/signal-freshness.astro', import.meta.url), 'utf8');
+  assert.match(page, /33 time points/);
+  assert.match(page, /zero expired values/);
+  assert.match(page, /8 expired values and 2 timestamp rollbacks/);
 });

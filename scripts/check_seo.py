@@ -21,6 +21,7 @@ NOINDEX_HTML_ROUTES = {
     'lab/ai-software-factory/index.html',
     'lab/agentic-company-harness/index.html',
 }
+NOINDEX_TOKEN = re.compile(r'\b(?:noindex|none)\b', re.IGNORECASE)
 
 
 class Page(HTMLParser):
@@ -74,6 +75,16 @@ def page_url(path, site):
     return ORIGIN + '/' + relative.removesuffix('index.html')
 
 
+def _valid_same_origin_image(value: str, site: Path) -> bool:
+    image = urlsplit(value)
+    image_path = unquote(image.path)
+    image_file = (site / image_path.lstrip('/')).resolve()
+    return (image.scheme == 'https' and image.netloc == 'fidret.com'
+            and not image.query and not image.fragment
+            and not any(part in ('', '.', '..') for part in image_path.split('/')[1:])
+            and image_file.is_relative_to(site.resolve()) and image_file.is_file())
+
+
 def validate(root: Path) -> list[str]:
     site = root / 'website'
     errors, pages, titles, descriptions = [], {}, [], []
@@ -82,8 +93,15 @@ def validate(root: Path) -> list[str]:
         relative = path.relative_to(site).as_posix()
         p = Page(path.read_text(encoding='utf-8'))
         if relative in NOINDEX_HTML_ROUTES:
-            if not any('noindex' in v.lower() for v in p.meta('robots')):
+            if not any(NOINDEX_TOKEN.search(v) for v in p.meta('robots')):
                 errors.append(f'{relative}: must remain noindex')
+            if any(t == 'link' and a.get('rel') == 'canonical' for t, a in p.head_tags):
+                errors.append(f'{relative}: noindex page must omit canonical link')
+            if p.graphs:
+                errors.append(f'{relative}: noindex page must omit structured data')
+            for img in p.meta('og:image'):
+                if not _valid_same_origin_image(img, site):
+                    errors.append(f'{relative}: expected a real same-origin social image')
             continue
         url = page_url(path, site)
         pages[url] = p
@@ -101,12 +119,7 @@ def validate(root: Path) -> list[str]:
         for field, expected in [('og:url',url),('og:title',p.titles[0] if p.titles else ''),('og:description',desc[0] if desc else ''),('og:site_name','Fidret'),('twitter:card','summary_large_image')]:
             if p.meta(field) != [expected]: errors.append(label + f'{field} does not match page metadata')
         images = p.meta('og:image')
-        image = urlsplit(images[0]) if len(images)==1 else None
-        image_path = unquote(image.path) if image else ''
-        image_file = (site / image_path.lstrip('/')).resolve()
-        if (not image or image.scheme!='https' or image.netloc!='fidret.com' or image.query or image.fragment
-                or any(part in ('', '.', '..') for part in image_path.split('/')[1:])
-                or not image_file.is_relative_to(site.resolve()) or not image_file.is_file()):
+        if len(images) != 1 or not _valid_same_origin_image(images[0], site):
             errors.append(label + 'expected a real same-origin social image')
         if not p.meta('og:image:alt') or not p.meta('og:image:alt')[0].strip(): errors.append(label + 'social image needs descriptive alt text')
         if p.meta('twitter:image') != images: errors.append(label + 'social preview images differ')
@@ -131,13 +144,13 @@ def validate(root: Path) -> list[str]:
             refs(nodes)
             page = by_id[url+'#webpage']
             assert page['url']==url and page['name']==p.titles[0] and page['description']==desc[0]
-            assert page['@type'] in ('WebPage','ProfilePage','CollectionPage')
+            assert page['@type'] in ('WebPage','ProfilePage','CollectionPage','ContactPage')
             assert by_id[ORIGIN+'/#organization']['@type']=='Organization'
             assert by_id[ORIGIN+'/#organization']['name']=='Fidret'
             assert by_id[ORIGIN+'/#website']['@type']=='WebSite'
             assert by_id[ORIGIN+'/#website']['url']==ORIGIN+'/'
             for node in nodes:
-                assert node['@type'] in ('Organization','WebSite','WebPage','ProfilePage','CollectionPage','Person','Article','BreadcrumbList')
+                assert node['@type'] in ('Organization','WebSite','WebPage','ProfilePage','CollectionPage','ContactPage','Person','Article','BreadcrumbList')
                 if node['@type']=='BreadcrumbList':
                     assert url != ORIGIN + '/' and isinstance(node.get('itemListElement'), list) and len(node['itemListElement']) >= 2
                 if node['@type']=='Person':

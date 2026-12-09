@@ -57,10 +57,12 @@ function enhanceJourney(root) {
   }));
   const navigation = [...root.querySelectorAll('.journey-progress a')];
   let printing = false;
+  let locationFrame = 0;
   const render = (hash, focus = false) => {
+    const previousFocus = root.contains(document.activeElement) ? document.activeElement : null;
     const complete = hash === '#story-complete';
-    root.querySelector('#story-complete').hidden = !complete && hash !== '#read-all';
     const state = parseJourneyHash(hash,keys);
+    root.querySelector('#story-complete').hidden = !complete && !state.all;
     root.dataset.reading = complete ? 'complete' : state.all ? 'all' : 'scene';
     scenes.forEach(scene => { scene.hidden = complete || (!state.all && scene.dataset.key !== state.key); });
     navigation.forEach(link => {
@@ -75,7 +77,7 @@ function enhanceJourney(root) {
       const key = token && Object.hasOwn(tables.get(scene),token) ? token : scene.dataset.initial;
       renderWorkspace(scene,tables.get(scene),key);
     }
-    if (focus) {
+    if (focus || (previousFocus && !previousFocus.getClientRects().length)) {
       const target = complete ? root.querySelector('#story-complete') : state.all ? root.querySelector('#read-all') : scene.querySelector('h2');
       target.tabIndex = -1;
       target.focus({preventScroll:true});
@@ -83,6 +85,7 @@ function enhanceJourney(root) {
     }
   };
   const navigate = (hash,focus=true) => {
+    cancelAnimationFrame(locationFrame);
     if (location.hash !== hash) history.pushState(null,'',hash);
     render(hash,focus);
   };
@@ -96,42 +99,50 @@ function enhanceJourney(root) {
     history.replaceState(null,'',`#scene-${scene.dataset.key}~v1-${key}`);
     root.querySelector('[data-announce]').textContent = `${state.label}. ${state.reasons.join(' ')}`;
   });
-  root.addEventListener('click',event => {
-    if (root.dataset.enhanced !== 'true' || !(event.target instanceof Element)) return;
-    const target = event.target;
-    const link = target.closest('a[href^="#scene-"],a[href="#read-all"],a[href="#story-complete"]');
-    if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); navigate(link.hash); return; }
-    const button = target.closest('button');
-    if (!button) return;
-    if (button.hasAttribute('data-reset-case')) {
+  for (const link of root.querySelectorAll('a[href^="#scene-"],a[href="#read-all"],a[href="#story-complete"]')) {
+    link.addEventListener('click', event => {
+      if (root.dataset.enhanced !== 'true' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      navigate(link.hash);
+    });
+  }
+  for (const button of root.querySelectorAll('button[data-reset-case]')) {
+    button.addEventListener('click', () => {
+      if (root.dataset.enhanced !== 'true') return;
       const scene = button.closest('[data-scene]');
       renderWorkspace(scene,tables.get(scene),scene.dataset.initial);
       const baseline = `#scene-${scene.dataset.key}`;
       if (location.hash !== baseline) history.pushState(null,'',baseline);
       root.querySelector('[data-announce]').textContent = 'Starting conditions restored.';
-    }
-    if (button.hasAttribute('data-reset')) {
+    });
+  }
+  for (const button of root.querySelectorAll('button[data-reset]')) {
+    button.addEventListener('click', () => {
+      if (root.dataset.enhanced !== 'true') return;
       scenes.forEach(scene => { renderWorkspace(scene,tables.get(scene),scene.dataset.initial); scene.querySelectorAll('details').forEach(d => { d.open = false; }); });
       const target = new URL(location.href); target.hash = `scene-${keys[0]}`;
       history.pushState(null,'',target); render(target.hash,true);
       root.querySelector('[data-announce]').textContent = 'All starting conditions restored.';
-    }
-  });
+    });
+  }
   const syncLocation = () => {
     if (printing || root.dataset.enhanced !== 'true') return;
-    if (!location.hash || location.hash === '#read-all' || location.hash === '#story-complete' || keys.some(key => location.hash === `#scene-${key}` || location.hash.startsWith(`#scene-${key}~`))) render(location.hash,Boolean(location.hash));
+    cancelAnimationFrame(locationFrame);
+    locationFrame = requestAnimationFrame(() => {
+      if (printing || root.dataset.enhanced !== 'true') return;
+      if (!location.hash || location.hash === '#read-all' || location.hash === '#story-complete' || keys.some(key => location.hash === `#scene-${key}` || location.hash.startsWith(`#scene-${key}~`))) render(location.hash,Boolean(location.hash));
+    });
   };
   window.addEventListener('hashchange',syncLocation);
   window.addEventListener('popstate',syncLocation);
   const printed = new Map(), printedScenes = new Map();
-  window.addEventListener('beforeprint',() => { printing=true; scenes.forEach(scene => { printedScenes.set(scene,scene.hidden); scene.hidden=false; scene.querySelectorAll('details').forEach(d => { printed.set(d,d.open); d.open=true; }); }); });
+  window.addEventListener('beforeprint',() => { printing=true; cancelAnimationFrame(locationFrame); scenes.forEach(scene => { printedScenes.set(scene,scene.hidden); scene.hidden=false; scene.querySelectorAll('details').forEach(d => { printed.set(d,d.open); d.open=true; }); }); });
   window.addEventListener('afterprint',() => { printed.forEach((open,d) => { d.open=open; }); printed.clear(); printedScenes.forEach((hidden,scene) => {scene.hidden=hidden;}); printedScenes.clear(); printing=false; });
   scenes.forEach(scene => renderWorkspace(scene,tables.get(scene),scene.dataset.initial));
-  render(location.hash);
   root.querySelectorAll('[data-only-enhanced]').forEach(control => { control.hidden=false; });
   root.querySelectorAll('[data-static-answer],[data-static-context]').forEach(answer => { answer.hidden=true; });
   root.dataset.enhanced='true';
-  if (location.hash.startsWith('#scene-')) render(location.hash,true);
+  render(location.hash, location.hash.startsWith('#scene-'));
 }
 
 if (typeof document !== 'undefined') {

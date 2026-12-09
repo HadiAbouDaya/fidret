@@ -104,10 +104,18 @@ class SearchContracts(unittest.TestCase):
 
     def test_empty_profiles_and_orphans_fail_while_declared_noindex_demos_stay_excluded(self):
         demo=self.site/'lab/autonomous-farm/index.html';demo.parent.mkdir(parents=True)
-        demo.write_text('<html lang="en"><head><meta name="robots" content="noindex, follow"><title>Farm</title></head><body><main><h1>Autonomous farm</h1></main></body></html>')
+        valid_demo='<html lang="en"><head><meta name="robots" content="noindex, follow"><meta property="og:image" content="https://fidret.com/social/fidret.png"><title>Farm</title></head><body><main><h1>Autonomous farm</h1></main></body></html>'
+        demo.write_text(valid_demo)
         self.assertEqual(validate(self.root),[])
-        demo.write_text('<html lang="en"><head><title>Farm</title></head><body><main><h1>Autonomous farm</h1></main></body></html>')
-        self.assertTrue(any('must remain noindex' in e for e in validate(self.root)))
+        for bad, expected in [
+            (valid_demo.replace('<meta name="robots" content="noindex, follow">', ''), 'must remain noindex'),
+            (valid_demo.replace('</head>', '<link rel="canonical" href="https://fidret.com/lab/autonomous-farm/"></head>'), 'omit canonical'),
+            (valid_demo.replace('</head>', '<script type="application/ld+json">{}</script></head>'), 'omit structured data'),
+            (valid_demo.replace('fidret.png', 'missing.png'), 'social image'),
+        ]:
+            with self.subTest(expected=expected):
+                demo.write_text(bad)
+                self.assertTrue(any(expected in e for e in validate(self.root)))
         demo.unlink()
 
         url=ORIGIN+'/people/hadi/'

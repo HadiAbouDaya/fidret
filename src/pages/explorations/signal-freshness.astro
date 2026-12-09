@@ -6,7 +6,7 @@ import '../../styles/exploration.css';
 
 <SiteLayout
   title="When is a signal too old? | Fidret"
-  description="Interactive software walkthrough of a sensor freshness guard: source-time expiry, delayed packets and two-reading recovery compared with a last-arrival baseline."
+  description="Interactive walkthrough of a sensor freshness guard: source-time expiry, delayed packets and two-reading recovery versus a last-arrival register."
   canonical="https://fidret.com/explorations/signal-freshness/"
   variant="lab"
 >
@@ -17,7 +17,8 @@ import '../../styles/exploration.css';
       <p class="exploration-scope">Step through five recorded moments from our deterministic freshness-guard experiment.</p>
     </header>
 
-    <section class="exploration-bench-section shell" id="bench-title" aria-label="Signal freshness walkthrough">
+    <section class="exploration-bench-section shell" id="bench-title" aria-labelledby="bench-heading">
+      <h2 id="bench-heading" class="visually-hidden">Interactive signal freshness walkthrough</h2>
       <SignalWalkthrough />
     </section>
 
@@ -49,7 +50,7 @@ import '../../styles/exploration.css';
         </div>
         <div class="exploration-comparison-detail">
           <p>At 4 s, that register still serves <strong>21</strong> after its observation has expired. At 5 s, it overwrites 21 with <strong>22</strong> from a packet that was already stale when it arrived.</p>
-          <p>Across five deterministic replay schedules (33 time points) and 7,776 bounded schedules tested in Python, the freshness guard exposed zero expired values while the last-arrival baseline exposed 13 across the five scenarios.</p>
+          <p>Across five deterministic replay schedules (33 time points) and 7,776 bounded schedules tested in Python, the freshness guard exposed zero expired values while the last-arrival baseline exposed 8 expired values and 2 timestamp rollbacks across the five scenarios.</p>
         </div>
       </div>
     </section>
@@ -57,7 +58,7 @@ import '../../styles/exploration.css';
     <section class="exploration-notes shell" aria-labelledby="notes-title">
       <div>
         <h2 id="notes-title">Scope and assumptions</h2>
-        <p>This software rule tests timing logic on a single synchronized monotonic clock before any hardware integration.</p>
+        <p>This software rule tests timing logic on a single synchronized monotonic clock before hardware integration. Maintained as part of <a href="/people/hadi/">Hadi Abou Daya’s</a> Physical AI work at Fidret.</p>
       </div>
       <div class="exploration-disclosures">
         <details>

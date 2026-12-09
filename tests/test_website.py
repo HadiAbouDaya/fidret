@@ -33,8 +33,10 @@ class WebsiteTests(unittest.TestCase):
             "  Referrer-Policy: strict-origin-when-cross-origin\n"
             "  X-Content-Type-Options: nosniff\n"
             "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
+            "\n/404.html\n  X-Robots-Tag: noindex\n"
         )
         (self.site / "_headers").write_text(self.headers)
+        (self.site / "_redirects").write_text("# Static consolidations\n")
 
     def save_config(self):
         (self.root / "wrangler.json").write_text(json.dumps(self.config))
@@ -43,20 +45,34 @@ class WebsiteTests(unittest.TestCase):
         path = self.site / "index.html"
         path.write_text(path.read_text().replace("</body>", extra + "</body>"))
 
-    def test_static_redirects_allow_valid_consolidations_and_reject_loops_or_missing_targets(self):
+    def test_static_redirects_allow_valid_consolidations_and_reject_loops_chains_collisions_or_noindex_targets(self):
+        demo = self.site / "lab/autonomous-farm/index.html"
+        demo.parent.mkdir(parents=True)
+        demo.write_text((self.site / "index.html").read_text().replace("</head>", '<meta name="robots" content="noindex, follow"></head>'))
         (self.site / "_redirects").write_text("# Valid\n/old/ / 301\n/legacy / 301\n")
         self.assertEqual(validate(self.root), [])
         for bad in (
             "/old/ / 410\n",
             "/old/* / 301\n",
+            "/old/:slug / 301\n",
             "/old/ https://example.com/ 301\n",
             "/ / 301\n",
+            "/index.html / 301\n",
             "/old/ /missing/ 301\n",
+            "/old/ /lab/autonomous-farm/ 301\n",
+            "/a/ /b/ 301\n/b/ / 301\n",
             "/old/ / 301\n/old/ / 301\n",
+            "/old/ /lab/../ 301\n",
             "/old/ /\n",
         ):
             with self.subTest(bad=bad):
                 self.assertTrue(check_redirects(bad, self.site))
+
+    def test_missing_required_noindex_headers_fail(self):
+        (self.site / "llms.txt").write_text("# Fidret\n")
+        self.assertTrue(any("missing X-Robots-Tag: noindex under literal /llms.txt" in e for e in validate(self.root)))
+        (self.site / "_headers").write_text(self.headers + "\n/llms.txt\n  X-Robots-Tag: noindex\n")
+        self.assertEqual(validate(self.root), [])
 
     def test_exact_workspace_links_require_a_real_scene_and_declared_state(self):
         html = (self.site / "index.html").read_text()
@@ -124,8 +140,13 @@ class WebsiteTests(unittest.TestCase):
                 private_source.unlink()
 
     def test_outbound_github_links_are_rejected_on_public_html(self):
-        self.change_html('<a href="https://github.com/HadiAbouDaya/fidret">Source</a>')
-        self.assertTrue(any("outbound GitHub links" in error for error in validate(self.root)))
+        for href in ("https://github.com/HadiAbouDaya/fidret", "https://github.com:443/HadiAbouDaya/fidret"):
+            with self.subTest(href=href):
+                path = self.site / "index.html"
+                original = path.read_text()
+                self.change_html(f'<a href="{href}">Source</a>')
+                self.assertTrue(any("outbound GitHub links" in error for error in validate(self.root)))
+                path.write_text(original)
 
     def test_skip_link_needs_a_focusable_main_destination(self):
         path = self.site / "index.html"

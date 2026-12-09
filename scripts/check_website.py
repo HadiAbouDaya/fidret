@@ -12,8 +12,6 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-# No public Markdown files are published into ./website (Decision 0017).
-PUBLIC_MARKDOWN_DOWNLOADS: set[str] = set()
 # One source-controlled local module, only on the declared interactive Lab workspaces.
 LAB_RUNTIME = re.compile(r"_astro/lab-experience\.[A-Za-z0-9_-]+\.js")
 LAB_RUNTIME_ROUTES = {
@@ -67,7 +65,7 @@ def suppresses_indexing(value: str, *, agent_prefix: bool = False) -> bool:
     return False
 
 
-def check_security_headers(text: str) -> list[str]:
+def check_security_headers(text: str, required_noindex_scopes: set[str] | None = None) -> list[str]:
     """Protect the existing global policy while allowing independent cache rules.
 
     Cloudflare combines matching blocks and supports ``! Header`` removal, so a
@@ -75,8 +73,8 @@ def check_security_headers(text: str) -> list[str]:
     """
     errors = []
     definitions = {name: [] for name in PROTECTED_HEADERS}
+    noindex_scopes: set[str] = set()
     scope = None
-    # Split only actual file lines; Unicode separators must not become syntax.
     for number, line in enumerate(text.split("\n"), 1):
         line = line.removesuffix("\r")
         value = line.strip(" \t")
@@ -108,13 +106,20 @@ def check_security_headers(text: str) -> list[str]:
             if any(ord(char) > 126 or (ord(char) < 32 and char != "\t") for char in header_value):
                 errors.append(f"{label}: {name} must contain only printable ASCII and horizontal tabs")
                 continue
-        if name == "x-robots-tag" and scope not in NOINDEX_HEADER_SCOPES and suppresses_indexing(header_value, agent_prefix=True):
-            errors.append(f"{label}: X-Robots-Tag must not suppress public indexing outside approved non-indexed scopes")
+        if name == "x-robots-tag" and suppresses_indexing(header_value, agent_prefix=True):
+            if scope not in NOINDEX_HEADER_SCOPES:
+                errors.append(f"{label}: X-Robots-Tag must not suppress public indexing outside approved non-indexed scopes")
+            else:
+                noindex_scopes.add(scope)
         if name not in PROTECTED_HEADERS:
             continue
         definitions[name].append((header_value.strip(" \t"), label))
         if scope != "/*":
             errors.append(f"{label}: {PROTECTED_HEADERS[name]} must be defined only under literal /*")
+
+    for req_scope in sorted(required_noindex_scopes or ()):
+        if req_scope not in noindex_scopes:
+            errors.append(f"_headers: missing X-Robots-Tag: noindex under literal {req_scope}")
 
     for name, occurrences in definitions.items():
         header = PROTECTED_HEADERS[name]
@@ -153,9 +158,22 @@ def check_security_headers(text: str) -> list[str]:
     return errors
 
 
+def _resolve_site_path(site: Path, route: str) -> Path | None:
+    if not route.startswith("/") or route.startswith("//") or "\\" in route:
+        return None
+    parts = [p for p in unquote(route).split("/") if p]
+    if any(p in {".", ".."} for p in parts):
+        return None
+    resolved = (site / "/".join(parts)).resolve() if parts else (site / "index.html").resolve()
+    if resolved.is_dir():
+        resolved = resolved / "index.html"
+    return resolved if resolved.is_relative_to(site.resolve()) else None
+
+
 def check_redirects(text: str, site: Path) -> list[str]:
-    """Validate Cloudflare Pages static redirect rules."""
+    """Validate Cloudflare Pages static redirect rules (no chains, loops, collisions or noindex targets)."""
     errors = []
+    rules: list[tuple[str, str, str]] = []
     seen_sources: set[str] = set()
     for number, line in enumerate(text.split("\n"), 1):
         value = line.removesuffix("\r").strip(" \t")
@@ -169,55 +187,34 @@ def check_redirects(text: str, site: Path) -> list[str]:
         source, target, status = parts
         if status not in {"301", "302", "308"}:
             errors.append(f"{label}: static redirects must use 301, 302 or 308")
-        if not source.startswith("/") or source.startswith("//") or "*" in source:
+        if (not source.startswith("/") or source.startswith("//")
+                or any(ch in source for ch in ("*", ":", "?", "#", "\\"))
+                or any(seg in {".", ".."} for seg in unquote(source).split("/"))):
             errors.append(f"{label}: redirect source must be an explicit same-origin path: {source}")
-        if not target.startswith("/") or target.startswith("//"):
-            errors.append(f"{label}: redirect target must be a same-origin path: {target}")
+        if (not target.startswith("/") or target.startswith("//")
+                or any(ch in target for ch in ("*", ":", "\\"))
+                or any(seg in {".", ".."} for seg in unquote(urlsplit(target).path).split("/"))):
+            errors.append(f"{label}: redirect target must be a clean same-origin path: {target}")
         if source == target:
             errors.append(f"{label}: redirect must not loop onto itself: {source}")
         if source in seen_sources:
             errors.append(f"{label}: duplicate redirect source: {source}")
         seen_sources.add(source)
+        src_file = _resolve_site_path(site, source)
+        if src_file is not None and src_file.is_file():
+            errors.append(f"{label}: redirect source collides with existing built file: {source}")
         target_path = urlsplit(target).path
-        resolved = (site / unquote(target_path.lstrip("/"))).resolve() if target_path != "/" else (site / "index.html").resolve()
-        if resolved.is_dir():
-            resolved = resolved / "index.html"
-        if not resolved.is_relative_to(site.resolve()) or not resolved.is_file():
+        resolved = _resolve_site_path(site, target_path)
+        if resolved is None or not resolved.is_file():
             errors.append(f"{label}: redirect target does not exist in built output: {target}")
-    return errors
-
-
-def check_download_headers(text: str, downloads: set[str]) -> list[str]:
-    """Require explicit MIME/revalidation rules for any declared Markdown downloads."""
-    expected = {"content-type": "text/markdown; charset=utf-8",
-                "cache-control": "public, max-age=0, must-revalidate"}
-    definitions = {path: {name: [] for name in expected} for path in downloads}
-    scope = None
-    for line in text.split("\n"):
-        line = line.removesuffix("\r")
-        value = line.strip(" \t")
-        if not value or value.startswith("#"):
-            continue
-        if line[0] not in " \t":
-            scope = value
-            continue
-        name, _, content = value.partition(":")
-        name = name.lower()
-        if value.startswith("!"):
-            name, content = value[1:].strip(" \t").lower(), "removed"
-        if name not in expected or scope is None:
-            continue
-        pattern = urlsplit(scope).path if scope.startswith("https://") else scope
-        pattern = re.escape(pattern).replace(r"\*", ".*")
-        pattern = re.sub(r":[a-zA-Z][a-zA-Z0-9_]*", "[^/]+", pattern)
-        for path in downloads:
-            if re.fullmatch(pattern, "/" + path):
-                definitions[path][name].append((scope, content.strip(" \t").lower()))
-    errors = []
-    for path, headers in definitions.items():
-        for name, values in headers.items():
-            if values != [("/" + path, expected[name])]:
-                errors.append(f"_headers: /{path} needs exactly one literal {name}: {expected[name]}")
+        else:
+            rel_target = resolved.relative_to(site.resolve()).as_posix()
+            if rel_target in NOINDEX_HTML_ROUTES:
+                errors.append(f"{label}: redirect target must not point to a noindex route: {target}")
+        rules.append((label, source, target_path))
+    for label, _source, target_path in rules:
+        if target_path in seen_sources:
+            errors.append(f"{label}: redirect target chains into another redirect: {target_path}")
     return errors
 
 
@@ -293,7 +290,7 @@ def validate(root: Path) -> list[str]:
     if config.get("name") != "fidret":
         errors.append("The Cloudflare Pages project must be named fidret")
     site = root / "website"
-    for name in ("index.html", "404.html", "favicon.svg", "robots.txt", "sitemap.xml", "_headers"):
+    for name in ("index.html", "404.html", "favicon.svg", "robots.txt", "sitemap.xml", "_headers", "_redirects"):
         if not (site / name).is_file():
             errors.append(f"Missing public asset: {name}")
     if not site.is_dir():
@@ -302,11 +299,8 @@ def validate(root: Path) -> list[str]:
         return errors + ["Public output directory must not be a symlink"]
     headers = site / "_headers"
     if headers.is_file() and not headers.is_symlink():
-        header_text = headers.read_text(encoding="utf-8")
-        errors.extend(check_security_headers(header_text))
-        errors.extend(check_download_headers(header_text, {
-            path for path in PUBLIC_MARKDOWN_DOWNLOADS if (site / path).is_file()
-        }))
+        required_noindex = {scope for scope in NOINDEX_HEADER_SCOPES if (site / scope.lstrip("/")).is_file()}
+        errors.extend(check_security_headers(headers.read_text(encoding="utf-8"), required_noindex))
     redirects = site / "_redirects"
     if redirects.is_file() and not redirects.is_symlink():
         errors.extend(check_redirects(redirects.read_text(encoding="utf-8"), site))
@@ -320,9 +314,8 @@ def validate(root: Path) -> list[str]:
             continue
         suffix = path.suffix.lower()
         relative = path.relative_to(site).as_posix()
-        curated_markdown = relative in PUBLIC_MARKDOWN_DOWNLOADS
         approved_runtime = bool(LAB_RUNTIME.fullmatch(relative))
-        if path.name.startswith(".") or (suffix not in {".html", ".css", ".svg", ".txt", ".xml", ".woff2", ".png", ".jpg", ".jpeg", ".webp", ".gif"} and path.name not in {"_headers", "_redirects"} and not curated_markdown and not approved_runtime):
+        if path.name.startswith(".") or (suffix not in {".html", ".css", ".svg", ".txt", ".xml", ".woff2", ".png", ".jpg", ".jpeg", ".webp", ".gif"} and path.name not in {"_headers", "_redirects"} and not approved_runtime):
             errors.append(f"Unexpected public file type: {path.relative_to(site)}")
         if approved_runtime:
             source = root / "src/scripts/lab-experience.js"
@@ -402,7 +395,7 @@ def validate(root: Path) -> list[str]:
                 if url.scheme or url.netloc:
                     if tag == "a" and (url.scheme != "https" or not url.netloc or url.username or url.password):
                         errors.append(f"{path.name}: unsafe external link: {value}")
-                    if tag == "a" and url.netloc.lower() in {"github.com", "www.github.com"}:
+                    if tag == "a" and (url.hostname or "").lower() in {"github.com", "www.github.com"}:
                         errors.append(f"{relative_html}: outbound GitHub links are not permitted on public HTML: {value}")
                     if tag != "a" and not (tag == "link" and attrs.get("rel") == "canonical"):
                         errors.append(f"{path.name}: external resource dependency: {value}")
