@@ -3,20 +3,29 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { projectContact } from '../lib/contact';
 import '../styles/visitor.css';
 ---
-<SiteLayout title="Talk about an idea | Contact Fidret" description="Talk to Hadi about a project, a question or something you would like to change." canonical="https://fidret.com/contact/">
-  <main id="main" tabindex="-1" class="contact-page">
+<SiteLayout
+  title="Contact | Fidret"
+  description="Bring a Physical AI, software engineering or workflow question to Hadi Abou Daya at Fidret."
+  canonical="https://fidret.com/contact/"
+>
+  <main id="main" tabindex="-1">
     <header class="visitor-hero shell">
-      <h1>Contact Fidret</h1>
-      <p class="visitor-lead">Tell Hadi what you’re working on and what you’d like to change. An early idea or a single example is enough.</p>
+      <h1>Discuss a project</h1>
+      <p class="visitor-lead">Tell Hadi what happens today and what you want to change.</p>
+      <p>Start with a workflow, a recurring bottleneck or a question from the work in the Lab. You do not need a finished specification.</p>
       <a class="button" href={projectContact.destination}>{projectContact.destinationLabel}</a>
       <p class="contact-destination">{projectContact.note}</p>
     </header>
-    <div class="contact-context shell">
-      <details class="visitor-disclosure">
-        <summary>What should I include?</summary>
-        <p>Describe what happens today, who it affects and what a better outcome would look like. If one of our projects prompted your question, include its link.</p>
-      </details>
-      <div class="visitor-actions"><a class="text-link" href="/people/hadi/">About Hadi</a><a class="text-link" href="/approach/">How we approach a project</a></div>
-    </div>
+
+    <section class="visitor-split shell" aria-labelledby="starting-point">
+      <h2 id="starting-point">A good place to start</h2>
+      <div>
+        <p>Share the task people carry out today, one concrete example of where timing or reliability breaks down, and who owns the decision.</p>
+        <div class="visitor-actions">
+          <a class="text-link" href="/people/hadi/">About Hadi</a>
+          <a class="text-link" href="/lab/">Browse the Lab</a>
+        </div>
+      </div>
+    </section>
   </main>
 </SiteLayout>

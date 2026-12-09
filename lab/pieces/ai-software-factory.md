@@ -3,11 +3,11 @@ schema_version: 1
 slug: ai-software-factory
 title: "AI software factory: the engineering kitchen"
 kind: architecture
-status: published
+status: draft
 authors:
   - hadi
 created: "2026-11-04"
-published: "2026-11-04"
+published: null
 updated: "2026-11-05"
 summary: "Explore a release-decision model for an AI-built change. Change its evidence and authority, then inspect the engineering."
 resources:

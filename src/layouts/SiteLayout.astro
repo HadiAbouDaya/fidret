@@ -1,8 +1,7 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import {absolute,searchGraph,serializeGraph,socialPreview,type ArticleMetadata} from '../lib/seo';
-import {projectContact} from '../lib/contact';
+import {searchGraph,serializeGraph,socialPreview,type ArticleMetadata} from '../lib/seo';
 import '../styles/styles.css';
 
 interface Props {
@@ -12,16 +11,16 @@ interface Props {
   ogDescription?: string;
   variant?: 'home' | 'lab' | 'minimal';
   noindex?: boolean;
+  robots?: string;
   article?: ArticleMetadata;
 }
 
 const {
   title, description, canonical, ogDescription = description,
-  variant = 'home', noindex = false, article,
+  variant = 'home', noindex = false, robots, article,
 } = Astro.props;
+const robotsContent = robots ?? (noindex ? 'noindex' : undefined);
 const preview = canonical ? socialPreview(canonical) : undefined;
-const contactPage = absolute(projectContact.path);
-const printContact = canonical === contactPage ? projectContact.destination : contactPage;
 ---
 
 <!doctype html>
@@ -30,10 +29,10 @@ const printContact = canonical === contactPage ? projectContact.destination : co
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#F6F2E9" />
-    {noindex && <meta name="robots" content="noindex" />}
+    {robotsContent && <meta name="robots" content={robotsContent} />}
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && !noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {variant !== 'minimal' && (
       <link rel="preload" href="/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
@@ -55,7 +54,6 @@ const printContact = canonical === contactPage ? projectContact.destination : co
         <meta name="twitter:description" content={ogDescription} />
         <meta name="twitter:image" content={preview!.url} />
         {article && <><meta property="article:published_time" content={article.published} /><meta property="article:modified_time" content={article.updated} /></>}
-        <link rel="describedby" href="/llms.txt" type="text/plain" />
         {!noindex && description && <script is:inline type="application/ld+json" set:html={serializeGraph(searchGraph(canonical,title,description,article))} />}
       </>
     )}
@@ -65,12 +63,6 @@ const printContact = canonical === contactPage ? projectContact.destination : co
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader variant={variant} />
     <slot />
-    {canonical && !noindex && (
-      <footer class="print-handoff shell" aria-label="Page source and contact">
-        <p>Read this page online: <a href={canonical}>{canonical}</a></p>
-        <p>{canonical === contactPage ? 'Contact Hadi' : 'Talk about an idea'}: <a href={printContact}>{printContact}</a></p>
-      </footer>
-    )}
     {variant !== 'minimal' && <SiteFooter />}
   </body>
 </html>

@@ -15,6 +15,12 @@ from xml.etree import ElementTree as ET
 
 ORIGIN = 'https://fidret.com'
 SEARCH_BOTS = ('Googlebot', 'bingbot', 'OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot')
+NOINDEX_HTML_ROUTES = {
+    '404.html',
+    'lab/autonomous-farm/index.html',
+    'lab/ai-software-factory/index.html',
+    'lab/agentic-company-harness/index.html',
+}
 
 
 class Page(HTMLParser):
@@ -71,13 +77,13 @@ def page_url(path, site):
 def validate(root: Path) -> list[str]:
     site = root / 'website'
     errors, pages, titles, descriptions = [], {}, [], []
-    empty_profiles, credited_profiles = set(), set()
     if not site.is_dir(): return ['SEO output directory is missing']
     for path in sorted(site.rglob('*.html')):
         relative = path.relative_to(site).as_posix()
         p = Page(path.read_text(encoding='utf-8'))
-        if relative == '404.html':
-            if not any('noindex' in v for v in p.meta('robots')): errors.append('404.html: must remain noindex')
+        if relative in NOINDEX_HTML_ROUTES:
+            if not any('noindex' in v.lower() for v in p.meta('robots')):
+                errors.append(f'{relative}: must remain noindex')
             continue
         url = page_url(path, site)
         pages[url] = p
@@ -132,6 +138,8 @@ def validate(root: Path) -> list[str]:
             assert by_id[ORIGIN+'/#website']['url']==ORIGIN+'/'
             for node in nodes:
                 assert node['@type'] in ('Organization','WebSite','WebPage','ProfilePage','CollectionPage','Person','Article','BreadcrumbList')
+                if node['@type']=='BreadcrumbList':
+                    assert url != ORIGIN + '/' and isinstance(node.get('itemListElement'), list) and len(node['itemListElement']) >= 2
                 if node['@type']=='Person':
                     assert node['name'] in ' '.join(p.main_text+p.h1) and pages_or_profile_urls(root).get(node['url'])==node['name']
                 if node['@type']=='Article':
@@ -143,13 +151,9 @@ def validate(root: Path) -> list[str]:
                     assert node['datePublished'] in p.times and node['dateModified'] in p.times
                     assert p.meta('article:published_time')==[node['datePublished']]
                     assert p.meta('article:modified_time')==[node['dateModified']]
-                    credited_profiles.update(by_id[a['@id']]['url'] for a in node['author'])
             if p.meta('og:type')==['article']: assert any(n['@type']=='Article' for n in nodes)
             assert '\u2014' not in json.dumps(graph,ensure_ascii=False)
-            if (page['@type']=='ProfilePage' and url in pages_or_profile_urls(root)
-                    and any(tag=='div' and 'person-empty' in (attrs.get('class') or '').split()
-                            for tag,attrs in p.tags)):
-                empty_profiles.add(url)
+            assert not any(tag=='div' and 'person-empty' in (attrs.get('class') or '').split() for tag,attrs in p.tags)
         except (ValueError,KeyError,AssertionError,TypeError,IndexError): errors.append(label + 'structured data is invalid or inconsistent with visible page/identity/dates')
     for field, values in [('title',titles),('description',descriptions)]:
         errors.extend(f'Duplicate {field}: {v}' for v,n in Counter(values).items() if n>1)
@@ -168,7 +172,6 @@ def validate(root: Path) -> list[str]:
         for bot in SEARCH_BOTS:
             assert all(policy.can_fetch(bot,u) for u in [*pages,*[ORIGIN+a for a in assets]])
     except (OSError,AssertionError,TypeError): errors.append('Robots policy must allow intended search pages/assets and declare the sitemap')
-    # An optional human/AI directory is useful only if it does not leak withdrawn material.
     try:
         directory = (site/'llms.txt').read_text()
         links = re.findall(r'\]\((https://[^)]+)\)',directory)
@@ -176,9 +179,6 @@ def validate(root: Path) -> list[str]:
         assert all(link in pages for link in links)
         assert all(url in links for url in pages if re.fullmatch(ORIGIN+r'/lab/[^/]+/',url))
     except (OSError,AssertionError): errors.append('AI discovery directory must point only to canonical published pages and include every published Lab')
-    # Published work and active profiles must be reachable through real links.
-    # Keep registered empty profile routes stable without advertising authors
-    # who have no published pieces. This exception ends when credit exists.
     seen, queue = set(), [ORIGIN+'/']
     while queue:
         url=queue.pop()
@@ -187,7 +187,7 @@ def validate(root: Path) -> list[str]:
         for tag,a in pages[url].tags:
             href=a.get('href','').split('#')[0]
             if tag=='a' and href.startswith('/') and not href.startswith('//'): queue.append(ORIGIN+href)
-    orphans = set(pages)-seen-(empty_profiles-credited_profiles)
+    orphans = set(pages)-seen
     if orphans: errors.append('Orphaned indexable pages: '+', '.join(sorted(orphans)))
     return errors
 

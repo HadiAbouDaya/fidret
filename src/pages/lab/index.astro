@@ -11,15 +11,15 @@ const pieces = await getPublishedPieces();
 ---
 
 <SiteLayout
-  title="Fidret Lab | Simulations, prototypes and technical notes"
-  description="Experiments and technical writing from Fidret, with methods, sources and limitations."
+  title="Fidret Lab | Field guides and interactive models"
+  description="Explore Fidret’s illustrated robotics field guide, sensor freshness experiment and interactive policy models for Physical AI and software delivery."
   canonical="https://fidret.com/lab/"
   variant="lab"
 >
   <main tabindex="-1" id="main" class="lab-main">
     <header class="lab-intro shell">
       <h1 id="lab-title">Fidret Lab</h1>
-      <p class="lab-lead">Field guides, interactive models and software experiments from Fidret.</p>
+      <p class="lab-lead">Field guides, tested software experiments and interactive models from Fidret.</p>
     </header>
     <div class="lab-collection shell" id="lab-collection-title">
       {pieces.map((piece) => (
@@ -34,13 +34,33 @@ const pieces = await getPublishedPieces();
           </div>
         </article>
       ))}
-      {pieces.length === 0 && <p class="lab-empty">There are no published field notes yet. The signal experiment is available below.</p>}
       <article class="lab-entry" id="workbench-title">
         <div>
           <h2 class="lab-entry-title"><a href="/explorations/signal-freshness/">When is a signal too old?</a></h2>
           <p class="lab-entry-meta">Software experiment</p>
         </div>
-        <p class="lab-entry-summary">Follow one sensor reading from fresh to stale. Compare the fixed snapshots and inspect the rule that decides when to withhold an old value.</p>
+        <p class="lab-entry-summary">Follow a sensor reading from fresh to stale, inspect a delayed packet and see how two-observation recovery works.</p>
+      </article>
+      <article class="lab-entry">
+        <div>
+          <h2 class="lab-entry-title"><a href="/lab/autonomous-farm/">Autonomous farm</a></h2>
+          <p class="lab-entry-meta">Interactive model</p>
+        </div>
+        <p class="lab-entry-summary">Change irrigation, sensor, animal-care and connectivity conditions to see how local safety boundaries override cloud proposals.</p>
+      </article>
+      <article class="lab-entry">
+        <div>
+          <h2 class="lab-entry-title"><a href="/lab/ai-software-factory/">AI software factory</a></h2>
+          <p class="lab-entry-meta">Interactive model</p>
+        </div>
+        <p class="lab-entry-summary">Adjust test evidence, rollout receipts and release grants to see when an automated release proceeds, waits or stops.</p>
+      </article>
+      <article class="lab-entry">
+        <div>
+          <h2 class="lab-entry-title"><a href="/lab/agentic-company-harness/">Agent authority boundary</a></h2>
+          <p class="lab-entry-meta">Interactive bench</p>
+        </div>
+        <p class="lab-entry-summary">Compare reading a support ticket, drafting a customer reply and deploying a fix under scoped agent permissions.</p>
       </article>
     </div>
   </main>

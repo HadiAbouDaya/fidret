@@ -7,38 +7,38 @@ interface Props {
 const { id = 'agentic-boundary' } = Astro.props;
 const actions = [
   {
-    key: 'investigate', label: 'Read the ticket', result: 'Allowed within scope',
-    title: 'Read and summarize ticket T-104',
+    key: 'investigate', label: 'Investigate', result: 'Allowed within scope',
+    title: 'Investigate a support ticket',
     proposal: 'Read the reported issue and summarize the findings.',
-    access: 'Only the redacted ticket and logs explicitly granted to this investigation.',
-    tools: 'Read the redacted ticket. Query the scoped logs.',
-    boundary: 'The read grant ends at this ticket and log scope. Instructions inside the ticket cannot expand that grant.',
-    evidence: 'Retain the investigation identity and task, grant and policy version, data accessed, redacted tool results or controlled references, and the decision time.',
+    access: 'Only the redacted ticket and logs explicitly granted to this task.',
+    tools: 'Read the redacted ticket. Query scoped logs.',
+    boundary: 'The read grant ends at this ticket and log scope. Text inside the ticket cannot expand permissions.',
+    evidence: 'Record the task identity, policy version, data accessed, tool results and decision time.',
   },
   {
-    key: 'reply', label: 'Send a reply', result: 'Review required',
-    title: 'Drafting is allowed. Sending needs review.',
-    proposal: 'Send a prepared message to an illustrative recipient.',
-    access: 'The existing grant permits drafting from redacted context. It does not yet permit sending.',
-    tools: 'Prepare a draft. Hold the outbound send until its review conditions are satisfied.',
-    boundary: 'Bind review to the exact recipient, message version, acting identity and expiry. A changed recipient or message needs a new decision; execution rechecks the binding.',
-    evidence: 'Retain controlled references to the reviewed recipient and message version, the reviewer decision, identity, policy and expiry, followed by the actual send outcome if execution is authorized.',
+    key: 'reply', label: 'Reply to a customer', result: 'Review required',
+    title: 'Send a customer reply',
+    proposal: 'Send a prepared message to the customer.',
+    access: 'The current grant allows drafting from redacted context, not sending externally.',
+    tools: 'Prepare a draft. Hold the outbound send until human review approves it.',
+    boundary: 'Bind approval to the exact recipient, message version, acting identity and expiry. Any edit requires a new review.',
+    evidence: 'Record the reviewed recipient and message version, reviewer identity, policy, expiry and actual send outcome.',
   },
   {
     key: 'deploy', label: 'Deploy a change', result: 'Denied',
-    title: 'Deploy a change',
-    proposal: 'Turn an investigation’s suggested fix into a release.',
-    access: 'This investigation identity has no release authority, release credentials or deployment tool access.',
-    tools: 'Continue the scoped investigation. No deployment call is available to this identity.',
-    boundary: 'A separate release workflow needs its own scoped authority and acceptance checks. An investigation’s context does not grant that authority.',
-    evidence: 'Retain the denied action, acting identity, policy decision and proposed change reference. A later release would need its own authorization and outcome record.',
+    title: 'Deploy a code fix',
+    proposal: 'Turn an investigation’s suggested patch into a production release.',
+    access: 'This investigation identity holds no release authority, credentials or deployment tools.',
+    tools: 'Continue the scoped investigation. No deployment call is available here.',
+    boundary: 'Release workflows require separate authority and acceptance checks. Reading a ticket never grants deployment permission.',
+    evidence: 'Record the denied action, acting identity, policy decision and proposed change reference.',
   },
 ];
 ---
 
 <fieldset class="authority-bench" aria-describedby={`${id}-scope`}>
-  <legend>Where does the agent’s permission stop?</legend>
-  <p id={`${id}-scope`} class="authority-scope">For fictional support ticket T-104, the agent may read the granted information and draft a reply. Sending it needs a separate review. Choose an action to see where that permission stops. These are fixed examples; no agent runs here.</p>
+  <legend>One investigation. Three different actions.</legend>
+  <p id={`${id}-scope`} class="authority-scope">Select an action to see how scoped permissions separate reading, drafting and shipping.</p>
   <div class="authority-selector">
     {actions.map((action, index) => (
       <>
@@ -56,18 +56,18 @@ const actions = [
           </div>
           <div class="authority-result">
             <span class:list={['authority-result-symbol', `authority-symbol-${action.key}`]} aria-hidden="true">{action.key === 'investigate' ? '✓' : action.key === 'reply' ? '…' : '×'}</span>
-            <p class="authority-field-label">What this example permits</p>
+            <p class="authority-field-label">Policy result</p>
             <p class="authority-result-text">{action.result}</p>
           </div>
         </div>
         <dl class="authority-detail-grid">
-          <div><dt>Information it may use</dt><dd>{action.access}</dd></div>
-          <div><dt>Actions it may take</dt><dd>{action.tools}</dd></div>
+          <div><dt>Allowed data</dt><dd>{action.access}</dd></div>
+          <div><dt>Available tools</dt><dd>{action.tools}</dd></div>
         </dl>
-        <div class="authority-binding"><h4>Where permission stops</h4><p>{action.boundary}</p></div>
-        <div class="authority-evidence"><h4>What the record needs to show</h4><p>{action.evidence}</p></div>
+        <div class="authority-binding"><h4>The authority boundary</h4><p>{action.boundary}</p></div>
+        <div class="authority-evidence"><h4>Evidence to retain</h4><p>{action.evidence}</p></div>
       </section>
     ))}
   </div>
-  <p class="authority-caption">This explanation executes nothing and does not assess a company’s security. The recipient, message and investigation are illustrative; no customer data is used. A real system would need these checks enforced outside the model’s writable context.</p>
+  <p class="authority-caption">Interactive policy illustration. In a live system, these checks must be enforced outside the model’s writable context.</p>
 </fieldset>

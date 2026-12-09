@@ -2,14 +2,13 @@
 interface Props { variant?: 'home' | 'lab' | 'minimal'; }
 const { variant = 'home' } = Astro.props;
 const path = Astro.url.pathname;
-const withinLab = ['/lab/', '/explorations/'].some(prefix => path.startsWith(prefix)) || (path.startsWith('/people/') && path !== '/people/hadi/');
+const withinLab = ['/lab/', '/explorations/'].some(prefix => path.startsWith(prefix));
 ---
 <header class="site-header shell" id="top" tabindex="-1">
   <a class="wordmark" href="/" aria-label="Fidret home">Fidret<span class="brand-period" aria-hidden="true">.</span></a>
   {variant !== 'minimal' && <nav class="main-navigation" aria-label="Main navigation">
-    <a href="/work/" aria-current={path === '/work/' ? 'page' : path.startsWith('/work/') ? 'location' : undefined}>Work</a>
     <a href="/lab/" aria-current={path === '/lab/' ? 'page' : withinLab ? 'location' : undefined}>Lab</a>
-    <a href="/project/" aria-current={path === '/project/' ? 'page' : ['/charter/', '/people/hadi/'].includes(path) ? 'location' : undefined}>About</a>
+    <a href="/people/hadi/" aria-current={path === '/people/hadi/' ? 'page' : path.startsWith('/people/') ? 'location' : undefined}>About</a>
     <a href="/contact/" aria-current={path === '/contact/' ? 'page' : undefined}>Contact</a>
   </nav>}
 </header>

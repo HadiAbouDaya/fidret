@@ -9,7 +9,7 @@ test('a phone reader can navigate the company and Lab without JavaScript', async
     await withPage(browser, site, {javaScriptEnabled: false, viewport: {width: 320, height: 740}}, async page => {
       await page.goto(site.origin);
       const nav = page.getByRole('navigation', {name: 'Main navigation'});
-      for (const [name, path] of [['Work', '/work/'], ['Lab', '/lab/'], ['About', '/project/'], ['Contact', '/contact/']]) {
+      for (const [name, path] of [['Lab', '/lab/'], ['About', '/people/hadi/'], ['Contact', '/contact/']]) {
         const link = nav.getByRole('link', {name, exact: true});
         await link.focus();
         await link.press('Enter');
@@ -17,10 +17,8 @@ test('a phone reader can navigate the company and Lab without JavaScript', async
         assert.equal(await link.getAttribute('aria-current'), 'page');
       }
       const footer = page.getByRole('navigation', {name: 'Footer navigation'});
-      await footer.getByRole('link', {name: 'Our approach'}).click();
-      assert.equal(new URL(page.url()).pathname, '/approach/');
-      await footer.getByRole('link', {name: 'Company charter'}).click();
-      assert.equal(new URL(page.url()).pathname, '/charter/');
+      await footer.getByRole('link', {name: 'Fidret Lab'}).click();
+      assert.equal(new URL(page.url()).pathname, '/lab/');
       const top = footer.getByRole('link', {name: 'Back to top'});
       await top.focus();
       await top.press('Enter');
