@@ -48,18 +48,18 @@ const x = (time: number) => 72 + time * 84;
                 <text x={x(3.5)} y="90" text-anchor="middle">Observed at 2 s, arrives at 5 s</text>
               </g>
             )}
-            <text class="signal-timeline-note" x="72" y="250">Source time on one synthetic clock</text>
+            <text class="signal-timeline-note" x="72" y="250">Source time on one monotonic clock</text>
           </svg>
         </div>
         <dl class="signal-readout">
-          <div><dt>Last accepted number</dt><dd>{walkthroughSchedule.find(point => point.reading?.sourceTime === moment.expected.acceptedSourceTime)?.reading?.value}<span> synthetic units</span></dd></div>
+          <div><dt>Last accepted number</dt><dd>{walkthroughSchedule.find(point => point.reading?.sourceTime === moment.expected.acceptedSourceTime)?.reading?.value}<span> units</span></dd></div>
           <div><dt>Observed at</dt><dd>{moment.expected.acceptedSourceTime}<span> s</span></dd></div>
           <div><dt>Age of accepted reading</dt><dd>{moment.expected.acceptedAge}<span> s</span></dd></div>
-          <div><dt>Value available to use</dt><dd class:list={{ 'signal-withheld': moment.expected.currentValue === null }}>{moment.expected.currentValue === null ? 'Withheld' : moment.expected.currentValue}<span>{moment.expected.currentValue === null ? '' : ' synthetic units'}</span></dd></div>
+          <div><dt>Value available to use</dt><dd class:list={{ 'signal-withheld': moment.expected.currentValue === null }}>{moment.expected.currentValue === null ? 'Withheld' : moment.expected.currentValue}<span>{moment.expected.currentValue === null ? '' : ' units'}</span></dd></div>
         </dl>
         <div class="signal-decision"><span>{moment.decision}</span><span>Recovery {moment.expected.recoveryCount} / 2</span></div>
       </section>
     ))}
   </div>
-  <p class="signal-bench-caption">“Withheld” means the model offers no value to use at this moment. The last accepted number remains visible as history. The highlighted interval marks its age window, not a guarantee that the reading is correct.</p>
+  <p class="signal-bench-caption">“Withheld” means no current value is offered at this moment while the last accepted reading stays visible as history.</p>
 </fieldset>

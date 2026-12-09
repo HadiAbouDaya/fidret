@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {assessFarm, normalFarmFacts, farmDomains, farmScenarios, type FarmFacts} from '../src/lib/autonomous-farm.ts';
-import {farmChapters,farmReferences,renderFarmBrief} from '../src/lib/farm-blueprint.ts';
 
 test('farm actuation needs every independent gate, current evidence and bounded review',()=>{
   let combinations=0;
@@ -45,19 +44,6 @@ test('all 28 authored cases have stable, explicitly reviewed teaching answers',(
   assert.equal(new Set(farmScenarios.map(s=>s.key)).size,28);
   for(const s of farmScenarios){
     assert.equal(assessFarm(s.facts).decision,expected[s.key as keyof typeof expected],s.key);
-    assert.ok(farmChapters.some(c=>c.id===s.deep),`${s.key} has a deep destination`);
   }
   for(const d of farmDomains) assert.equal(farmScenarios.filter(s=>s.domain===d.key).length,7);
-});
-
-test('blueprint evidence and portable brief preserve scope and explicit unperformed checks',()=>{
-  const ids=farmReferences.map(r=>r.id);
-  assert.equal(new Set(ids).size,ids.length);
-  for(const c of farmChapters) for(const source of c.sources) assert.ok(ids.includes(source as typeof ids[number]),source);
-  const brief=renderFarmBrief();
-  for(const c of farmChapters) assert.ok(brief.includes(`## ${c.title}\n`));
-  assert.match(brief,/Actual result: \[not yet tested\]/);
-  assert.match(brief,/Physical validation.*\[not established\]/);
-  assert.match(brief,/grants no equipment authority/);
-  assert.doesNotMatch(brief,/\u2014|&mdash;|&#8212;/);
 });

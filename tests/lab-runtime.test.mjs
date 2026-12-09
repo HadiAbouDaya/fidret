@@ -4,17 +4,18 @@ import {readFileSync,readdirSync,writeFileSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {createSiteFixture,buildSite} from './helpers/site-fixture.mjs';
 
-test('one fingerprinted source-parity runtime is confined to six Lab surfaces and changes identity on edit',()=>{
+test('one fingerprinted source-parity runtime is confined to the two interactive workspace pages and changes identity on edit',()=>{
  const root=createSiteFixture();
  try{
   let result=buildSite(root);assert.equal(result.status,0,result.output);
-  const routes=['lab/autonomous-farm/index.html','lab/ai-software-factory/index.html','lab/autonomous-farm/scenario-desk/index.html','lab/autonomous-farm/blueprint/index.html','lab/ai-software-factory/scenarios/index.html','lab/ai-software-factory/engineering-notes/index.html'];
+  const routes=['lab/autonomous-farm/index.html','lab/ai-software-factory/index.html'];
   const scripts=[];
   for(const route of routes){
    const html=readFileSync(join(root,'website',route),'utf8');
+   assert.match(html,/<meta name="robots" content="noindex, follow">/);
    const tags=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)];
    const schema=tags.filter(([tag])=>tag.startsWith('<script type="application/ld+json">'));
-   assert.equal(schema.length,1,route);assert.equal(JSON.parse(schema[0][1])['@context'],'https://schema.org');
+   assert.equal(schema.length,0,'Noindex workspace demos omit Article/WebPage JSON-LD');
    const executable=tags.filter(([tag])=>!tag.startsWith('<script type="application/ld+json">'));
    assert.equal(executable.length,1,route);assert.equal(executable[0][1],'');
    const src=/src="([^\"]+)"/.exec(executable[0][0])[1];
@@ -26,7 +27,9 @@ test('one fingerprinted source-parity runtime is confined to six Lab surfaces an
   assert.deepEqual(readFileSync(join(root,'website',scripts[0])),source);
   assert.ok(source.length<=16000);
   assert.doesNotMatch(source.toString(),/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|localStorage|sessionStorage|indexedDB|eval)\b|\.(?:innerHTML|outerHTML)\s*=/);
-  for(const route of ['index.html','lab/index.html','project/index.html','people/hadi/index.html','404.html','lab/agentic-company-harness/index.html']) assert.doesNotMatch(readFileSync(join(root,'website',route),'utf8'),/<script(?! type="application\/ld\+json")\b/);
+  for(const route of ['index.html','lab/index.html','people/hadi/index.html','404.html','lab/agentic-company-harness/index.html','explorations/signal-freshness/index.html']) {
+    assert.doesNotMatch(readFileSync(join(root,'website',route),'utf8'),/<script(?! type="application\/ld\+json")\b/);
+  }
   assert.deepEqual(readdirSync(join(root,'website/_astro')).filter(f=>f.endsWith('.js')).sort(),[scripts[0].split('/').pop()]);
   const revised=source.toString().replace('/**','/*!');
   assert.notEqual(revised,source.toString(),'fixture changes a comment byte without exceeding the source budget');

@@ -1,6 +1,6 @@
 # Autonomous farm: research and iteration basis
 
-4 November 2026. Companion to the [task](../tasks/2026-11-04-autonomous-farm-lab.md), [canonical simple article](../../lab/pieces/autonomous-farm.md), [scenario model](../../src/lib/autonomous-farm.ts) and [blueprint/source interpretations](../../src/lib/farm-blueprint.ts).
+4 November 2026. Companion to the [task](../tasks/2026-11-04-autonomous-farm-lab.md), [canonical simple article](../../lab/pieces/autonomous-farm.md), [scenario model](../../src/lib/autonomous-farm.ts) and the retired `src/lib/farm-blueprint.ts` blueprint interpretations (withdrawn under [decision 0017](../decisions/0017-seo-safety-pruning.md)).
 
 ## Scope and evidence
 

@@ -1,6 +1,7 @@
 # Visitor outcomes and proportionate work evidence
 
-- Status: active
+- Status: superseded
+- Superseded by: [0017](0017-seo-safety-pruning.md)
 - Date: 2026-11-05
 - Human decision owner: Hadi Abou Daya
 - Related task: [Visitor experience](../tasks/2026-11-05-visitor-experience.md)

@@ -15,6 +15,13 @@ from xml.etree import ElementTree as ET
 
 ORIGIN = 'https://fidret.com'
 SEARCH_BOTS = ('Googlebot', 'bingbot', 'OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot')
+NOINDEX_HTML_ROUTES = {
+    '404.html',
+    'lab/autonomous-farm/index.html',
+    'lab/ai-software-factory/index.html',
+    'lab/agentic-company-harness/index.html',
+}
+NOINDEX_TOKEN = re.compile(r'\b(?:noindex|none)\b', re.IGNORECASE)
 
 
 class Page(HTMLParser):
@@ -68,16 +75,33 @@ def page_url(path, site):
     return ORIGIN + '/' + relative.removesuffix('index.html')
 
 
+def _valid_same_origin_image(value: str, site: Path) -> bool:
+    image = urlsplit(value)
+    image_path = unquote(image.path)
+    image_file = (site / image_path.lstrip('/')).resolve()
+    return (image.scheme == 'https' and image.netloc == 'fidret.com'
+            and not image.query and not image.fragment
+            and not any(part in ('', '.', '..') for part in image_path.split('/')[1:])
+            and image_file.is_relative_to(site.resolve()) and image_file.is_file())
+
+
 def validate(root: Path) -> list[str]:
     site = root / 'website'
     errors, pages, titles, descriptions = [], {}, [], []
-    empty_profiles, credited_profiles = set(), set()
     if not site.is_dir(): return ['SEO output directory is missing']
     for path in sorted(site.rglob('*.html')):
         relative = path.relative_to(site).as_posix()
         p = Page(path.read_text(encoding='utf-8'))
-        if relative == '404.html':
-            if not any('noindex' in v for v in p.meta('robots')): errors.append('404.html: must remain noindex')
+        if relative in NOINDEX_HTML_ROUTES:
+            if not any(NOINDEX_TOKEN.search(v) for v in p.meta('robots')):
+                errors.append(f'{relative}: must remain noindex')
+            if any(t == 'link' and a.get('rel') == 'canonical' for t, a in p.head_tags):
+                errors.append(f'{relative}: noindex page must omit canonical link')
+            if p.graphs:
+                errors.append(f'{relative}: noindex page must omit structured data')
+            for img in p.meta('og:image'):
+                if not _valid_same_origin_image(img, site):
+                    errors.append(f'{relative}: expected a real same-origin social image')
             continue
         url = page_url(path, site)
         pages[url] = p
@@ -95,12 +119,7 @@ def validate(root: Path) -> list[str]:
         for field, expected in [('og:url',url),('og:title',p.titles[0] if p.titles else ''),('og:description',desc[0] if desc else ''),('og:site_name','Fidret'),('twitter:card','summary_large_image')]:
             if p.meta(field) != [expected]: errors.append(label + f'{field} does not match page metadata')
         images = p.meta('og:image')
-        image = urlsplit(images[0]) if len(images)==1 else None
-        image_path = unquote(image.path) if image else ''
-        image_file = (site / image_path.lstrip('/')).resolve()
-        if (not image or image.scheme!='https' or image.netloc!='fidret.com' or image.query or image.fragment
-                or any(part in ('', '.', '..') for part in image_path.split('/')[1:])
-                or not image_file.is_relative_to(site.resolve()) or not image_file.is_file()):
+        if len(images) != 1 or not _valid_same_origin_image(images[0], site):
             errors.append(label + 'expected a real same-origin social image')
         if not p.meta('og:image:alt') or not p.meta('og:image:alt')[0].strip(): errors.append(label + 'social image needs descriptive alt text')
         if p.meta('twitter:image') != images: errors.append(label + 'social preview images differ')
@@ -125,13 +144,15 @@ def validate(root: Path) -> list[str]:
             refs(nodes)
             page = by_id[url+'#webpage']
             assert page['url']==url and page['name']==p.titles[0] and page['description']==desc[0]
-            assert page['@type'] in ('WebPage','ProfilePage','CollectionPage')
+            assert page['@type'] in ('WebPage','ProfilePage','CollectionPage','ContactPage')
             assert by_id[ORIGIN+'/#organization']['@type']=='Organization'
             assert by_id[ORIGIN+'/#organization']['name']=='Fidret'
             assert by_id[ORIGIN+'/#website']['@type']=='WebSite'
             assert by_id[ORIGIN+'/#website']['url']==ORIGIN+'/'
             for node in nodes:
-                assert node['@type'] in ('Organization','WebSite','WebPage','ProfilePage','CollectionPage','Person','Article','BreadcrumbList')
+                assert node['@type'] in ('Organization','WebSite','WebPage','ProfilePage','CollectionPage','ContactPage','Person','Article','BreadcrumbList')
+                if node['@type']=='BreadcrumbList':
+                    assert url != ORIGIN + '/' and isinstance(node.get('itemListElement'), list) and len(node['itemListElement']) >= 2
                 if node['@type']=='Person':
                     assert node['name'] in ' '.join(p.main_text+p.h1) and pages_or_profile_urls(root).get(node['url'])==node['name']
                 if node['@type']=='Article':
@@ -143,13 +164,9 @@ def validate(root: Path) -> list[str]:
                     assert node['datePublished'] in p.times and node['dateModified'] in p.times
                     assert p.meta('article:published_time')==[node['datePublished']]
                     assert p.meta('article:modified_time')==[node['dateModified']]
-                    credited_profiles.update(by_id[a['@id']]['url'] for a in node['author'])
             if p.meta('og:type')==['article']: assert any(n['@type']=='Article' for n in nodes)
             assert '\u2014' not in json.dumps(graph,ensure_ascii=False)
-            if (page['@type']=='ProfilePage' and url in pages_or_profile_urls(root)
-                    and any(tag=='div' and 'person-empty' in (attrs.get('class') or '').split()
-                            for tag,attrs in p.tags)):
-                empty_profiles.add(url)
+            assert not any(tag=='div' and 'person-empty' in (attrs.get('class') or '').split() for tag,attrs in p.tags)
         except (ValueError,KeyError,AssertionError,TypeError,IndexError): errors.append(label + 'structured data is invalid or inconsistent with visible page/identity/dates')
     for field, values in [('title',titles),('description',descriptions)]:
         errors.extend(f'Duplicate {field}: {v}' for v,n in Counter(values).items() if n>1)
@@ -168,7 +185,6 @@ def validate(root: Path) -> list[str]:
         for bot in SEARCH_BOTS:
             assert all(policy.can_fetch(bot,u) for u in [*pages,*[ORIGIN+a for a in assets]])
     except (OSError,AssertionError,TypeError): errors.append('Robots policy must allow intended search pages/assets and declare the sitemap')
-    # An optional human/AI directory is useful only if it does not leak withdrawn material.
     try:
         directory = (site/'llms.txt').read_text()
         links = re.findall(r'\]\((https://[^)]+)\)',directory)
@@ -176,9 +192,6 @@ def validate(root: Path) -> list[str]:
         assert all(link in pages for link in links)
         assert all(url in links for url in pages if re.fullmatch(ORIGIN+r'/lab/[^/]+/',url))
     except (OSError,AssertionError): errors.append('AI discovery directory must point only to canonical published pages and include every published Lab')
-    # Published work and active profiles must be reachable through real links.
-    # Keep registered empty profile routes stable without advertising authors
-    # who have no published pieces. This exception ends when credit exists.
     seen, queue = set(), [ORIGIN+'/']
     while queue:
         url=queue.pop()
@@ -187,7 +200,7 @@ def validate(root: Path) -> list[str]:
         for tag,a in pages[url].tags:
             href=a.get('href','').split('#')[0]
             if tag=='a' and href.startswith('/') and not href.startswith('//'): queue.append(ORIGIN+href)
-    orphans = set(pages)-seen-(empty_profiles-credited_profiles)
+    orphans = set(pages)-seen
     if orphans: errors.append('Orphaned indexable pages: '+', '.join(sorted(orphans)))
     return errors
 

@@ -1,0 +1,43 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import AgenticBoundary from '../../components/AgenticBoundary.astro';
+import '../../styles/article.css';
+import '../../styles/lab.css';
+import boundaryStyles from '../../styles/agentic-boundary.css?url&no-inline';
+---
+<SiteLayout
+  title="Agent authority boundary | Interactive bench | Fidret Lab"
+  description="Interactive authority bench comparing scoped investigation, customer reply review and blocked production deployment."
+  canonical="https://fidret.com/lab/agentic-company-harness/"
+  variant="lab"
+  noindex
+  robots="noindex, follow"
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href={boundaryStyles} />
+  </Fragment>
+  <main tabindex="-1" id="main" class="lab-main">
+    <article class="lab-piece shell">
+      <a class="lab-back" href="/lab/">Fidret Lab</a>
+      <header class="lab-piece-heading">
+        <h1>Agent authority boundary</h1>
+        <p class="lab-lead">Reading a ticket, drafting a customer reply and deploying a fix carry very different risks. Toggle each action to see how scoped permissions separate them.</p>
+      </header>
+      <section class="lab-boundary-section" id="authority-bench" aria-labelledby="authority-bench-title">
+        <h2 id="authority-bench-title" class="visually-hidden">Interactive authority boundary</h2>
+        <AgenticBoundary />
+      </section>
+      <figure class="lab-cover lab-cover--architecture" id="architecture-diagram">
+        <div class="lab-cover-scroll" tabindex="0" role="region" aria-label="Control-boundary architecture diagram">
+          <img src="/lab-assets/agentic-company-harness/control-boundary.svg" alt="An agent works inside a bounded environment and proposes actions through a separate policy gate that governs tools and records outcomes." width="1200" height="500" loading="lazy" />
+        </div>
+        <p class="lab-cover-hint">Scroll horizontally to inspect the whole diagram.</p>
+        <figcaption>The agent works inside a bounded environment while separate services enforce permissions and keep an audit trail.</figcaption>
+      </figure>
+      <nav class="lab-piece-footer" aria-label="Lab navigation">
+        <a class="lab-back" href="/lab/">Back to Fidret Lab</a>
+        <a class="text-link" href="/contact/">Discuss a related problem</a>
+      </nav>
+    </article>
+  </main>
+</SiteLayout>

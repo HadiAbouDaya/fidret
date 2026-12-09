@@ -20,17 +20,10 @@ const workspaceRoutes = new Set([
 ]);
 const boundaryRoute = 'lab/agentic-company-harness/index.html';
 const roboticsRoute = 'lab/robotics-field-guide/index.html';
-const referenceRoutes = new Set([
-  'lab/autonomous-farm/blueprint/index.html',
-  'lab/autonomous-farm/scenario-desk/index.html',
-  'lab/ai-software-factory/engineering-notes/index.html',
-  'lab/ai-software-factory/scenarios/index.html',
-]);
 
 function representativeFixture() {
   const root = fixture();
-  // Exercise all route variants independently of the current editorial status.
-  for (const slug of ['autonomous-farm', 'ai-software-factory', 'agentic-company-harness', 'robotics-field-guide', 'ordinary-style-fixture']) {
+  for (const slug of ['robotics-field-guide', 'ordinary-style-fixture']) {
     const data = {
       schema_version: 1, slug, title: 'Stylesheet publication fixture',
       kind: 'technical-note', status: 'published', authors: ['hadi'],
@@ -49,8 +42,7 @@ function representativeFixture() {
 function routesFor(root) {
   return readdirSync(join(root, 'website'), {recursive: true}).filter(name => name.endsWith('.html')).sort();
 }
-const usesLabStyles = route => route === 'lab/index.html' || /^lab\/[^/]+\/index\.html$/.test(route)
-  || route === 'lab/ai-software-factory/engineering-notes/index.html';
+const usesLabStyles = route => route === 'lab/index.html' || /^lab\/[^/]+\/index\.html$/.test(route);
 function linkedStyles(root) {
   return routesFor(root).map((route) => {
     const html = readFileSync(join(root, 'website', route), 'utf8');
@@ -145,7 +137,7 @@ test('rendered Lab variants load their own component styles and invalidate only 
   let result = buildSite(root);
   assert.equal(result.status, 0, result.output);
   const originalLinks = stylesByRoute(root);
-  for (const route of [...workspaceRoutes, boundaryRoute, roboticsRoute, ...referenceRoutes, 'lab/ordinary-style-fixture/index.html']) {
+  for (const route of [...workspaceRoutes, boundaryRoute, roboticsRoute, 'lab/ordinary-style-fixture/index.html']) {
     assert.ok(originalLinks[route], `${route} must be covered`);
   }
 
@@ -153,7 +145,6 @@ test('rendered Lab variants load their own component styles and invalidate only 
     { name: 'robotics-field-guide.css', selector: /\.robotics-guide\s*\{/, consumers: new Set([roboticsRoute]) },
     { name: 'workspace.css', selector: /\.workspace-stage\s*\{/, consumers: workspaceRoutes },
     { name: 'agentic-boundary.css', selector: /\.authority-bench\s*\{/, consumers: new Set([boundaryRoute]) },
-    { name: 'lab-experience.css', selector: /\.reference-title\s*\{/, consumers: referenceRoutes },
   ];
   for (const [route, links] of Object.entries(originalLinks)) {
     const css = cssFor(root, links);
@@ -195,8 +186,6 @@ test('rendered Lab variants load their own component styles and invalidate only 
 
 test('conditional CSS URLs preserve CSS imports, asset processing and small external styles without duplicates', () => {
   const root = representativeFixture();
-  // These fixture-only sources catch a raw asset bypass, data-URL inlining,
-  // unresolved relative URLs and accidental side-effect imports of the same CSS.
   writeFileSync(join(root, 'src/styles/workspace.css'), '@import "./style-fixture.css";\n.workspace-stage { background-image: url("./style-fixture.svg?no-inline"); }\n');
   writeFileSync(join(root, 'src/styles/style-fixture.css'), '.workspace-stage { --fixture-imported: 1; }\n');
   writeFileSync(join(root, 'src/styles/style-fixture.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8"/></svg>');

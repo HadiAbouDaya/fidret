@@ -86,7 +86,7 @@
 .contact-page { padding-block-end: clamp(2rem, 5vw, 4rem); }
 .contact-destination { color: var(--fd-muted); font-size: .875rem; margin-top: .75rem; }
 .contact-context .visitor-disclosure { max-width: 60ch; margin-bottom: .75rem; }
-.collaboration-section { padding-bottom: clamp(1.5rem, 3.5vw, 3rem); }
+.collaboration-section { border-block-start: 1px solid var(--fd-rule); padding-block: clamp(2rem, 4vw, 3.5rem); }
 .collaboration-summary { list-style-position: inside; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 .collaboration-summary li { border-top: 1px solid var(--fd-rule); padding-block: 1rem; }
 .collaboration-summary h3 { display: inline; }

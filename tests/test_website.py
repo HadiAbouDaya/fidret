@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.check_website import PUBLIC_MARKDOWN_DOWNLOADS, check_download_headers, validate
+from scripts.check_website import check_redirects, validate
 
 
 class WebsiteTests(unittest.TestCase):
@@ -33,8 +33,10 @@ class WebsiteTests(unittest.TestCase):
             "  Referrer-Policy: strict-origin-when-cross-origin\n"
             "  X-Content-Type-Options: nosniff\n"
             "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
+            "\n/404.html\n  X-Robots-Tag: noindex\n"
         )
         (self.site / "_headers").write_text(self.headers)
+        (self.site / "_redirects").write_text("# Static consolidations\n")
 
     def save_config(self):
         (self.root / "wrangler.json").write_text(json.dumps(self.config))
@@ -43,39 +45,34 @@ class WebsiteTests(unittest.TestCase):
         path = self.site / "index.html"
         path.write_text(path.read_text().replace("</body>", extra + "</body>"))
 
-    @staticmethod
-    def download_headers():
-        return "".join(f"\n/{path}\n  Content-Type: text/markdown; charset=utf-8\n"
-                       "  Cache-Control: public, max-age=0, must-revalidate\n"
-                       for path in sorted(PUBLIC_MARKDOWN_DOWNLOADS))
-
-    def test_all_curated_downloads_have_explicit_host_mime_and_revalidation(self):
-        actual = (Path(__file__).resolve().parents[1] / "public/_headers").read_text()
-        self.assertEqual(check_download_headers(actual, PUBLIC_MARKDOWN_DOWNLOADS), [])
-        for path in PUBLIC_MARKDOWN_DOWNLOADS:
-            download = self.site / path
-            download.parent.mkdir(parents=True, exist_ok=True)
-            download.write_text("# Editable brief\n")
-        headers = self.headers + self.download_headers()
-        target = self.site / "_headers"
-        target.write_text(headers)
+    def test_static_redirects_allow_valid_consolidations_and_reject_loops_chains_collisions_or_noindex_targets(self):
+        demo = self.site / "lab/autonomous-farm/index.html"
+        demo.parent.mkdir(parents=True)
+        demo.write_text((self.site / "index.html").read_text().replace("</head>", '<meta name="robots" content="noindex, follow"></head>'))
+        (self.site / "_redirects").write_text("# Valid\n/old/ / 301\n/legacy / 301\n")
         self.assertEqual(validate(self.root), [])
-        for path in PUBLIC_MARKDOWN_DOWNLOADS:
-            block = (f"/{path}\n  Content-Type: text/markdown; charset=utf-8\n"
-                     "  Cache-Control: public, max-age=0, must-revalidate\n")
-            for replacement in ("", block.replace('utf-8', 'iso-8859-1'),
-                                block.replace('text/markdown', 'text/plain'),
-                                block.replace('public, max-age=0, must-revalidate', 'public, max-age=3600'),
-                                block.replace(f'/{path}', '/lab/*')):
-                with self.subTest(path=path, replacement=replacement):
-                    target.write_text(headers.replace(block, replacement))
-                    self.assertTrue(any(f"/{path} needs exactly one literal" in e for e in validate(self.root)))
-        for scope in ('/*', '/lab/*', 'https://fidret.com/lab/*'):
-            for directive in ('Content-Type: text/plain', '! Content-Type',
-                              'Cache-Control: public, max-age=3600', '! Cache-Control'):
-                with self.subTest(scope=scope, directive=directive):
-                    target.write_text(headers + f'\n{scope}\n  {directive}\n')
-                    self.assertTrue(any('needs exactly one literal' in e for e in validate(self.root)))
+        for bad in (
+            "/old/ / 410\n",
+            "/old/* / 301\n",
+            "/old/:slug / 301\n",
+            "/old/ https://example.com/ 301\n",
+            "/ / 301\n",
+            "/index.html / 301\n",
+            "/old/ /missing/ 301\n",
+            "/old/ /lab/autonomous-farm/ 301\n",
+            "/a/ /b/ 301\n/b/ / 301\n",
+            "/old/ / 301\n/old/ / 301\n",
+            "/old/ /lab/../ 301\n",
+            "/old/ /\n",
+        ):
+            with self.subTest(bad=bad):
+                self.assertTrue(check_redirects(bad, self.site))
+
+    def test_missing_required_noindex_headers_fail(self):
+        (self.site / "llms.txt").write_text("# Fidret\n")
+        self.assertTrue(any("missing X-Robots-Tag: noindex under literal /llms.txt" in e for e in validate(self.root)))
+        (self.site / "_headers").write_text(self.headers + "\n/llms.txt\n  X-Robots-Tag: noindex\n")
+        self.assertEqual(validate(self.root), [])
 
     def test_exact_workspace_links_require_a_real_scene_and_declared_state(self):
         html = (self.site / "index.html").read_text()
@@ -99,7 +96,6 @@ class WebsiteTests(unittest.TestCase):
                 with self.subTest(route=route, fragment=fragment):
                     index.write_text(html.replace('</body>', f'<a href="{route}#{fragment}">Bad conditions</a></body>'))
                     self.assertTrue(any('missing link anchor' in e for e in validate(self.root)))
-        # The same attributes elsewhere cannot authorize state fragments.
         index.write_text(html.replace('</main>', scene + '<a href="#scene-water~v1-010">Wrong route</a></main>'))
         self.assertTrue(any('missing link anchor' in e for e in validate(self.root)))
 
@@ -133,26 +129,24 @@ class WebsiteTests(unittest.TestCase):
                 self.assertTrue(validate(self.root))
         path.write_text(original)
 
-    def test_curated_markdown_download_does_not_allow_other_repository_markdown(self):
-        (self.site / "_headers").write_text(self.headers + self.download_headers())
-        download = self.site / "lab/agentic-company-harness/workflow-brief.md"
-        download.parent.mkdir(parents=True)
-        download.write_text("# Agent workflow brief\n\nAn authored public planning template.\n")
-        factory_download = self.site / "lab/ai-software-factory/operating-brief.md"
-        factory_download.parent.mkdir(parents=True)
-        factory_download.write_text("# Software factory brief\n\nAn authored public planning template.\n")
-        farm_download = self.site / "lab/autonomous-farm/operating-brief.md"
-        farm_download.parent.mkdir(parents=True)
-        farm_download.write_text("# Farm brief\n\nAn authored public planning template.\n")
-        self.assertEqual(validate(self.root), [])
-        for relative in ("AGENTS.md", "lab/pieces/internal-draft.md", "lab/agentic-company-harness/other.md",
-                         "lab/ai-software-factory/other.md", "lab/autonomous-farm/other.md", "lab/other/operating-brief.md"):
+    def test_markdown_files_are_not_published_to_website(self):
+        for relative in ("AGENTS.md", "lab/pieces/internal-draft.md", "lab/agentic-company-harness/workflow-brief.md",
+                         "lab/ai-software-factory/operating-brief.md", "lab/autonomous-farm/operating-brief.md"):
             with self.subTest(relative=relative):
                 private_source = self.site / relative
                 private_source.parent.mkdir(parents=True, exist_ok=True)
                 private_source.write_text("# Internal source\n")
                 self.assertTrue(any(f"Unexpected public file type: {relative}" in error for error in validate(self.root)))
                 private_source.unlink()
+
+    def test_outbound_github_links_are_rejected_on_public_html(self):
+        for href in ("https://github.com/HadiAbouDaya/fidret", "https://github.com:443/HadiAbouDaya/fidret"):
+            with self.subTest(href=href):
+                path = self.site / "index.html"
+                original = path.read_text()
+                self.change_html(f'<a href="{href}">Source</a>')
+                self.assertTrue(any("outbound GitHub links" in error for error in validate(self.root)))
+                path.write_text(original)
 
     def test_skip_link_needs_a_focusable_main_destination(self):
         path = self.site / "index.html"
@@ -175,20 +169,11 @@ class WebsiteTests(unittest.TestCase):
                     path = self.site / "index.html"
                     path.write_text(path.read_text().replace(markup, ""))
 
-    def test_public_em_dash_rule_covers_figures_and_authored_downloads(self):
-        for relative, text in (("figure.svg", '<svg><title>One&#x2014;two</title></svg>'),
-                               ("lab/agentic-company-harness/workflow-brief.md", "One\u2014two"),
-                               ("lab/ai-software-factory/operating-brief.md", "One\u2014two"),
-                               ("lab/autonomous-farm/operating-brief.md", "One\u2014two")):
-            with self.subTest(relative=relative):
-                path = self.site / relative
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(text)
-                self.assertTrue(any(f"{relative}: public text must not contain em dashes" in error
-                                    for error in validate(self.root)))
-                path.unlink()
-
-    def test_public_em_dash_rule_covers_css_generated_text(self):
+    def test_public_em_dash_rule_covers_figures_and_css_generated_text(self):
+        fig = self.site / "figure.svg"
+        fig.write_text('<svg><title>One&#x2014;two</title></svg>')
+        self.assertTrue(any("figure.svg: public text must not contain em dashes" in error for error in validate(self.root)))
+        fig.unlink()
         path = self.site / "copy.css"
         for value in ("\u2014", r"\2014", r"\002014", r"\2014 "):
             with self.subTest(value=value):
@@ -197,7 +182,7 @@ class WebsiteTests(unittest.TestCase):
                                     for error in validate(self.root)))
 
     def test_public_copy_allows_other_punctuation(self):
-        self.change_html("<p>Fidret | Lab: 1–3 seconds (synthetic), source-time check.</p>")
+        self.change_html("<p>Fidret | Lab: 1–3 seconds (source-time check).</p>")
         self.assertEqual(validate(self.root), [])
 
     def test_each_security_header_is_required_in_the_global_rule(self):
@@ -305,7 +290,7 @@ class WebsiteTests(unittest.TestCase):
         ))
         self.assertEqual(validate(self.root), [])
 
-    def test_intended_public_html_cannot_suppress_indexing(self):
+    def test_intended_public_html_cannot_suppress_indexing_while_declared_demos_can(self):
         for content in ("noindex", "none", "NOINDEX, nofollow", "max-snippet:100 noindex"):
             with self.subTest(content=content):
                 path = self.site / "index.html"
@@ -317,6 +302,11 @@ class WebsiteTests(unittest.TestCase):
         lab.mkdir()
         (lab / "index.html").write_text((self.site / "404.html").read_text())
         self.assertTrue(any("lab/index.html: intended public page" in error for error in validate(self.root)))
+        (lab / "index.html").unlink()
+        demo = self.site / "lab/autonomous-farm/index.html"
+        demo.parent.mkdir(parents=True)
+        demo.write_text((self.site / "index.html").read_text().replace("</head>", '<meta name="robots" content="noindex, follow"></head>'))
+        self.assertEqual(validate(self.root), [])
 
     def test_recognized_crawler_meta_cannot_suppress_public_indexing(self):
         path = self.site / "index.html"
@@ -360,13 +350,13 @@ class WebsiteTests(unittest.TestCase):
                     path.write_text(self.headers + f"\n{scope}\n  X-Robots-Tag: {value}\n")
                     self.assertTrue(any("X-Robots-Tag must not suppress" in error for error in validate(self.root)))
 
-    def test_x_robots_tag_allows_parameters_and_literal_404_exception(self):
+    def test_x_robots_tag_allows_parameters_and_approved_non_indexed_scopes(self):
         path = self.site / "_headers"
         for value in ("max-image-preview: none", "googlebot: max-image-preview: none", "nofollow"):
             with self.subTest(value=value):
                 path.write_text(self.headers + f"\n/*\n  X-Robots-Tag: {value}\n")
                 self.assertEqual(validate(self.root), [])
-        path.write_text(self.headers + "\n/404.html\n  X-Robots-Tag: noindex\n")
+        path.write_text(self.headers + "\n/404.html\n  X-Robots-Tag: noindex\n\n/llms.txt\n  X-Robots-Tag: noindex\n")
         self.assertEqual(validate(self.root), [])
 
     def test_404_noindex_and_public_nofollow_do_not_add_indexing_requirements(self):
@@ -418,7 +408,6 @@ class WebsiteTests(unittest.TestCase):
                 path.write_text(original.replace("</body>", f'<a href="{href}">Unsafe</a></body>'))
                 self.assertTrue(any("unsafe external link" in error for error in validate(self.root)))
                 path.write_text(original)
-
 
     def test_only_the_exact_source_controlled_runtime_is_allowed_on_declared_lab_routes(self):
         runtime = self.site / "_astro/lab-experience.Fixture1.js"

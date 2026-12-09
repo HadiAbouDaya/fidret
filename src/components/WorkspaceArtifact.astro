@@ -4,11 +4,11 @@ interface Props {kind:'farm'|'factory';scene:string;state:WorkspaceState}
 const {kind,scene,state}=Astro.props;
 const v=state.values;
 const factoryNodes:Record<string,{key:string;label:string;note:string}[]>={
-  evidence:[{key:'candidate',label:'Proposed candidate',note:'The bytes for release'},{key:'proof',label:'Evidence covers',note:'Identity and result are separate'},{key:'grant',label:'Execution boundary',note:'Checked when acting'}],
-  receipt:[{key:'receipt',label:'Operation release-13',note:'Illustrative stable reference'},{key:'observation',label:'Customer journey',note:'Booking and reminder behavior'},{key:'recovery',label:'Recovery position',note:'Needed before promotion'}],
-  observe:[{key:'receipt',label:'Limited rollout',note:'A receipt establishes deployment'},{key:'observation',label:'Customer evidence',note:'Sample and window must qualify'},{key:'recovery',label:'Recovery position',note:'Part of the release policy'}],
-  authority:[{key:'grant',label:'Execution grant',note:'Current at execution'},{key:'review',label:'Change boundary',note:'Routine or designated exception'},{key:'checks',label:'Exact artifact',note:'Green checks do not widen scope'}],
-  recovery:[{key:'observation',label:'Customer promise',note:'Watch the actual outcome'},{key:'recovery',label:'Recovery position',note:'Affects available options'},{key:'receipt',label:'Deployment receipt',note:'Separate from an already-sent message'}],
+  evidence:[{key:'candidate',label:'Proposed candidate',note:'The bytes for release'},{key:'proof',label:'Evidence covers',note:'Identity and result stay separate'},{key:'grant',label:'Execution boundary',note:'Checked when acting'}],
+  receipt:[{key:'receipt',label:'Operation release-13',note:'Stable operation reference'},{key:'observation',label:'Customer journey',note:'Booking and reminder behavior'},{key:'recovery',label:'Recovery position',note:'Prepared before promotion'}],
+  observe:[{key:'receipt',label:'Limited rollout',note:'Confirms deployment happened'},{key:'observation',label:'Customer evidence',note:'Sample and window must qualify'},{key:'recovery',label:'Recovery position',note:'Part of the release policy'}],
+  authority:[{key:'grant',label:'Execution grant',note:'Current at execution'},{key:'review',label:'Change boundary',note:'Routine or exception'},{key:'checks',label:'Exact artifact',note:'Checks cover this version only'}],
+  recovery:[{key:'observation',label:'Customer promise',note:'Watch the actual outcome'},{key:'recovery',label:'Recovery position',note:'Shapes available options'},{key:'receipt',label:'Deployment receipt',note:'Separate from sent messages'}],
 };
 ---
 <figure class:list={['workspace-artifact',`workspace-artifact--${kind}`]}>
@@ -30,5 +30,5 @@ const factoryNodes:Record<string,{key:string;label:string;note:string}[]>={
  </div>:<div class:list={['factory-artifact',`factory-artifact--${scene}`]}>
    {factoryNodes[scene]!.map((node,i)=><div class="factory-object" data-artifact-node={node.key}><span>{node.label}</span><strong data-artifact-value={node.key}>{v[node.key]}</strong><p>{scene==='evidence'&&i===1?<span data-artifact-value="checks">{v.checks}</span>:node.note}</p>{i<2&&<span class="factory-connection" data-match-symbol={scene==='evidence'&&i===0?'true':undefined} aria-hidden="true">{scene==='evidence'&&i===0?'≠':'→'}</span>}</div>)}
  </div>}
- <figcaption><strong class="artifact-boundary">Decision boundary: <span data-artifact-value="boundary">{v.boundary}</span></strong>{kind==='farm'?'Conceptual layout. The highlighted controller governs this proposal; essential care has its own local plan.':'Illustrative release record. These objects describe evidence and boundaries, not a running deployment.'}</figcaption>
+ <figcaption><strong class="artifact-boundary">Decision boundary: <span data-artifact-value="boundary">{v.boundary}</span></strong>{kind==='farm'?'Highlighted node shows the governing check for this situation.':'Highlighted card shows the governing check for this release step.'}</figcaption>
 </figure>

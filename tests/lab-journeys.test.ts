@@ -12,8 +12,6 @@ test('guided story responses retain the existing independent policy models',()=>
     for(const step of journey.steps){
       const expected=journey.kind==='farm'?assessFarm(farmScenarios.find(s=>s.key===step.sourceCase)!.facts).decision:assessRelease(releaseCases.find(s=>s.key===step.sourceCase)!.facts).decision;
       assert.equal(step.decision,expected,step.key);
-      assert.equal(step.choices.filter(c=>c.decision===expected).length,1,step.key);
-      assert.ok(step.notePath.startsWith(journey.notes+'#'));
     }
   }
 });

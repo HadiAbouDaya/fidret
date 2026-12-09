@@ -46,6 +46,11 @@ class SearchContracts(unittest.TestCase):
         self.graph=json.loads(original)
         self.graph['@graph'][0]['@type']='WebPage';self.write();self.assertTrue(validate(self.root))
 
+    def test_homepage_cannot_emit_one_item_breadcrumb(self):
+        self.graph['@graph'].append({'@type':'BreadcrumbList','@id':ORIGIN+'/#breadcrumb','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':ORIGIN+'/'}]})
+        self.write()
+        self.assertTrue(validate(self.root))
+
     def test_missing_duplicate_and_misdirected_metadata(self):
         original=self.html
         for before,after in [('<title>Fidret | Physical AI</title>',''),
@@ -97,7 +102,22 @@ class SearchContracts(unittest.TestCase):
     def test_inert_data_is_not_accepted_as_main_content_or_orphan_discovery(self):
         self.html=self.html.replace('<p>A developing company and its work.</p>','');self.write();self.assertTrue(validate(self.root))
 
-    def test_only_registered_empty_uncredited_profiles_may_remain_unadvertised(self):
+    def test_empty_profiles_and_orphans_fail_while_declared_noindex_demos_stay_excluded(self):
+        demo=self.site/'lab/autonomous-farm/index.html';demo.parent.mkdir(parents=True)
+        valid_demo='<html lang="en"><head><meta name="robots" content="noindex, follow"><meta property="og:image" content="https://fidret.com/social/fidret.png"><title>Farm</title></head><body><main><h1>Autonomous farm</h1></main></body></html>'
+        demo.write_text(valid_demo)
+        self.assertEqual(validate(self.root),[])
+        for bad, expected in [
+            (valid_demo.replace('<meta name="robots" content="noindex, follow">', ''), 'must remain noindex'),
+            (valid_demo.replace('</head>', '<link rel="canonical" href="https://fidret.com/lab/autonomous-farm/"></head>'), 'omit canonical'),
+            (valid_demo.replace('</head>', '<script type="application/ld+json">{}</script></head>'), 'omit structured data'),
+            (valid_demo.replace('fidret.png', 'missing.png'), 'social image'),
+        ]:
+            with self.subTest(expected=expected):
+                demo.write_text(bad)
+                self.assertTrue(any(expected in e for e in validate(self.root)))
+        demo.unlink()
+
         url=ORIGIN+'/people/hadi/'
         graph=json.loads(json.dumps(self.graph))
         graph['@graph'][2].update({'@id':url+'#webpage','@type':'ProfilePage','url':url,
@@ -107,19 +127,6 @@ class SearchContracts(unittest.TestCase):
         path=self.site/'people/hadi/index.html';path.parent.mkdir(parents=True)
         path.write_text(profile.replace('SCHEMA',json.dumps(graph)))
         sitemap=self.site/'sitemap.xml';sitemap.write_text(sitemap.read_text().replace('</urlset>',f'<url><loc>{url}</loc></url></urlset>'))
-        self.assertEqual(validate(self.root),[])
-        path.write_text(path.read_text().replace('person-empty','ordinary-section'))
-        self.assertTrue(any('Orphaned' in e for e in validate(self.root)))
-        path.write_text(profile.replace('SCHEMA',json.dumps(graph)))
-        # A registered profile with an Article credit must have a real link,
-        # even if a stale empty-state marker remains on the profile.
-        self.graph['@graph'] += [
-            {'@type':'Person','@id':url+'#person','url':url,'name':'Hadi Abou Daya'},
-            {'@type':'Article','@id':ORIGIN+'/#article','url':ORIGIN+'/',
-             'headline':'Fidret | Physical AI','author':[{'@id':url+'#person'}],
-             'datePublished':'2025-01-01','dateModified':'2025-01-02'}]
-        self.html=self.html.replace('content="website"','content="article"').replace('</head>',
-            '<meta property="article:published_time" content="2025-01-01"><meta property="article:modified_time" content="2025-01-02"></head>').replace('</main>',
-            '<p>By Hadi Abou Daya</p><time datetime="2025-01-01">1 January 2025</time><time datetime="2025-01-02">2 January 2025</time></main>')
-        self.write()
-        self.assertTrue(any('Orphaned' in e for e in validate(self.root)))
+        errors=validate(self.root)
+        self.assertTrue(any('Orphaned' in e for e in errors))
+        self.assertTrue(any('structured data' in e for e in errors))

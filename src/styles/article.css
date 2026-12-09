@@ -6,7 +6,7 @@
 .lab-cover img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .lab-cover figcaption { max-width: 82ch; margin-top: 1.25rem; color: var(--fd-muted); font-size: .8125rem; line-height: 1.65; }
 .lab-experience-jump { margin-block: 1rem 0; }
-.lab-boundary-section { margin-top: clamp(4rem, 7vw, 7rem); padding-top: clamp(3rem, 5vw, 5rem); border-top: 1px solid var(--fd-rule); }
+.lab-boundary-section { margin-top: 0; padding-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid var(--fd-rule); }
 .lab-boundary-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 2rem; }
 .lab-boundary-intro h2 { max-width: 18ch; font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 0; }
 .lab-boundary-intro p { max-width: 42ch; align-self: end; margin-bottom: 0; }

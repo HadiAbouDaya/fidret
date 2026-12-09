@@ -1,0 +1,15 @@
+# Static 301 consolidations for retired overlapping routes.
+/work/ /lab/ 301
+/work /lab/ 301
+/work/signal-freshness/ /explorations/signal-freshness/ 301
+/work/signal-freshness /explorations/signal-freshness/ 301
+/explorations/signal-freshness/method/ /explorations/signal-freshness/ 301
+/explorations/signal-freshness/method /explorations/signal-freshness/ 301
+/lab/robotics-field-guide/sources/ /lab/robotics-field-guide/ 301
+/lab/robotics-field-guide/sources /lab/robotics-field-guide/ 301
+/project/ /people/hadi/ 301
+/project /people/hadi/ 301
+/charter/ /people/hadi/ 301
+/charter /people/hadi/ 301
+/approach/ / 301
+/approach / 301

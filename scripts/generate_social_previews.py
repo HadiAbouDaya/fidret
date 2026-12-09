@@ -1,7 +1,7 @@
-"""Render original work-sharing diagrams from source using Pillow and licensed Manrope.
+"""Render original social preview diagrams from source using Pillow and licensed Manrope.
 
 Run manually with Python 3 and Pillow. These committed assets need no build-time
-image library. Every image is an explanation, not a photograph or live telemetry.
+image library. Every image is an explanatory diagram, not a photograph or live telemetry.
 """
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -45,15 +45,15 @@ def render(slug, title, kind, labels, caption):
             for j, line in enumerate(label.split('|')):
                 draw.text((x + 20, top + 28 + 35 * j), line, font=font(25), fill=FOREST)
     draw.text((64, 515), caption, font=font(24), fill=FOREST)
-    draw.text((64, 575), 'Original explanatory diagram  |  Scope and evidence at fidret.com', font=font(18), fill=FOREST)
+    draw.text((64, 575), 'Fidret Lab  |  fidret.com', font=font(18), fill=FOREST)
     target = ROOT / 'public/social' / f'{slug}.png'
     image.save(target, optimize=True)
     print(target.relative_to(ROOT), image.size)
 
 
 if __name__ == '__main__':
-    render('signal-freshness', ['What happens when a machine', 'trusts old information?'], 'Software experiment', [], 'Arrival does not establish freshness. Synthetic software evidence.')
-    render('autonomous-farm', ['What if two farm jobs', 'need the same water?'], 'Architecture and interactive model', ['Watering|proposed', 'Reservation|checked', 'Local checks|still needed'], 'A dry field does not mean water is reserved. A fictional teaching model.')
-    render('publishing-system', ['How do you keep a growing', 'website consistent?'], 'Implemented website and workflow', ['Authored|work', 'Publication|checks', 'Public|pages'], 'A working implementation, built for Fidret’s own publication.')
-    render('ai-software-factory', ['The tests passed.', 'Is this version ready?'], 'Architecture and interactive model', ['Proposed|version 13', 'Tests cover|version 12', 'Hold this|version'], 'The tests must cover this version. A teaching model.')
-    render('agentic-company-harness', ['Which parts of a task', 'should an AI agent handle?'], 'Research and practical brief', ['Read the|ticket', 'Draft for|review', 'Do not send|the reply'], 'A planning structure, not a deployed enterprise control system.')
+    render('robotics-field-guide', ['How AI is changing', 'robotics in 2026'], 'Illustrated field guide', ['Factory|assembly', 'Warehouse|touch', 'Hospital|control', 'Farm|vision'], 'Four real settings: what robots learn and where they still need help.')
+    render('signal-freshness', ['When is a signal', 'too old to use?'], 'Software experiment', [], 'Source-time expiry, delayed packets and two-reading recovery.')
+    render('autonomous-farm', ['Autonomous farm', 'decision workspace'], 'Interactive policy model', ['Watering|proposed', 'Reservation|checked', 'Local care|priority'], 'Change irrigation, sensor and connectivity conditions interactively.')
+    render('ai-software-factory', ['AI software factory', 'release workspace'], 'Interactive policy model', ['Proposed|version 13', 'Tests cover|version 12', 'Release|held'], 'Change test evidence, receipts and release grants interactively.')
+    render('agentic-company-harness', ['Agent authority', 'boundary bench'], 'Interactive policy bench', ['Read the|ticket', 'Draft for|review', 'Block the|deploy'], 'Compare scoped reading, reviewed replies and blocked deployments.')
