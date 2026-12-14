@@ -46,17 +46,49 @@ const robotics = pieces.find(piece => piece.data.slug === ROBOTICS_GUIDE_SLUG);
       </ul>
     </section>
 
-    <section class="collaboration-section shell" aria-labelledby="approach-title">
-      <h2 id="approach-title">How we work</h2>
-      <ol class="collaboration-summary">
-        <li><h3>Start with one decision</h3><p>Walk through one real workflow, who owns the outcome and what constraints matter.</p></li>
-        <li><h3>Test against today’s baseline</h3><p>Build the smallest experiment that answers the question and probe where it fails.</p></li>
-        <li><h3>Keep what earns trust</h3><p>Decide together what to deploy, change or stop, with clear ownership afterward.</p></li>
-      </ol>
+    <section id="approach" class="perspective-section shell" aria-labelledby="approach-title">
+      <div class="perspective-grid">
+        <div class="perspective-intro">
+          <h2 id="approach-title">How we think about AI</h2>
+          <p class="perspective-lead">Good models are getting easier to buy. Durable advantage comes from the decisions, operational evidence and customer relationships a business keeps.</p>
+          <article class="perspective-example" aria-labelledby="example-title">
+            <p class="work-kind">Illustrative decision</p>
+            <h3 id="example-title">Faster quotes, or guaranteed availability?</h3>
+            <p>A parts distributor builds an agent to answer quotes in thirty seconds. A rival offers to keep critical spares stocked at the factory for a fee. If buyers stop requesting quotes, the faster agent optimizes work that is disappearing.</p>
+            <p class="perspective-verdict"><strong>What we would test first:</strong> whether one factory will pay for guaranteed availability, even run by hand. If buyers prefer holding their own reserves and slow replies cost profitable orders, test instant after-hours quotes instead.</p>
+          </article>
+        </div>
+        <ul class="perspective-list">
+          <li>
+            <h3>Capture evidence tomorrow’s models cannot recover</h3>
+            <p>Skip the blanket data cleanup. Record what vanishes if you wait: why a customer walked away, which repairs failed and where people overruled a default.</p>
+          </li>
+          <li>
+            <h3>Audit what an agent filters out, not only what it sends</h3>
+            <p>Automate bounded work with verifiable outcomes, like approved quotes or routine invoices. Sample rejected requests and quiet drop-offs, because missed customers rarely complain.</p>
+          </li>
+          <li>
+            <h3>Protect direct access to your customers</h3>
+            <p>Intelligence is getting cheaper faster than customer access. Keep your own record of commitments, failures and repeat outcomes instead of ceding them to an intermediary.</p>
+          </li>
+          <li>
+            <h3>Keep options open, and know when commitment wins</h3>
+            <p>Stay portable on interchangeable models and able to finish open customer work if a supplier changes. Trade flexibility only for guaranteed demand, scarce capacity or shared risk.</p>
+          </li>
+          <li>
+            <h3>Question whether the automated task will still matter</h3>
+            <p>Before counting hours saved on a legacy step, check whether cheaper coordination lets a competitor change what the customer buys altogether.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="perspective-test">
+        <p class="perspective-test-label">The test we come back to</p>
+        <p class="perspective-test-question">A year after you delegate this work to AI, will you understand your customers better, or will only your supplier understand them better?</p>
+      </div>
     </section>
 
     <aside class="project-invitation shell" aria-label="Discuss a project">
-      <div><h2>Have a question of your own?</h2><p><a href="/people/hadi/">Hadi Abou Daya</a> is building Fidret. Bring a workflow problem, an early idea or a question about Physical AI.</p></div>
+      <div><h2>Have a question of your own?</h2><p><a href="/people/hadi/">Hadi Abou Daya</a> is building Fidret. Bring a workflow problem, an AI decision or a question about Physical AI.</p></div>
       <a class="button" href="/contact/">Contact Hadi</a>
     </aside>
   </main>
