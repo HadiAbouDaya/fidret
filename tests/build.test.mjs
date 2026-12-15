@@ -206,8 +206,10 @@ test('homepage shows AI perspective with descriptive headings, no extra scripts 
   assert.match(home, /<h1>Experiments in dependable AI<\/h1>/);
   assert.match(home, /id="approach"/);
   assert.match(home, /<h2 id="approach-title">How we think about AI<\/h2>/);
-  assert.match(home, /Illustrative decision/);
-  assert.match(home, /A year after you delegate this work to AI, will you understand your customers better, or will only your supplier understand them better\?/);
+  assert.match(home, /Illustrative example/);
+  assert.match(home, /30s quotes/);
+  assert.match(home, /Stock on site/);
+  assert.match(home, /A year after you delegate this work to AI, will you understand your customers better, or will only your supplier\?/);
   assert.doesNotMatch(home, /collaboration-summary/);
   assert.doesNotMatch(home, /<script(?! type="application\/ld\+json")(?:\s|>)/i);
   assert.match(home, /<link rel="canonical" href="https:\/\/fidret\.com\/">/);
