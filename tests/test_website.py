@@ -356,7 +356,7 @@ class WebsiteTests(unittest.TestCase):
             with self.subTest(value=value):
                 path.write_text(self.headers + f"\n/*\n  X-Robots-Tag: {value}\n")
                 self.assertEqual(validate(self.root), [])
-        path.write_text(self.headers + "\n/404.html\n  X-Robots-Tag: noindex\n\n/llms.txt\n  X-Robots-Tag: noindex\n")
+        path.write_text(self.headers + "\n/404\n  X-Robots-Tag: noindex\n\n/404.html\n  X-Robots-Tag: noindex\n\n/llms.txt\n  X-Robots-Tag: noindex\n")
         self.assertEqual(validate(self.root), [])
 
     def test_404_noindex_and_public_nofollow_do_not_add_indexing_requirements(self):

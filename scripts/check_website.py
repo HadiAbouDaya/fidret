@@ -29,7 +29,7 @@ NOINDEX_HTML_ROUTES = {
     "lab/ai-software-factory/index.html",
     "lab/agentic-company-harness/index.html",
 }
-NOINDEX_HEADER_SCOPES = {"/404.html", "/llms.txt"}
+NOINDEX_HEADER_SCOPES = {"/404", "/404.html", "/llms.txt"}
 WORKSPACE_FRAGMENT = re.compile(r"(scene-([a-z][a-z0-9-]*))~v1-([0-9]{2,3})")
 PROTECTED_HEADERS = {
     "content-security-policy": "Content-Security-Policy",

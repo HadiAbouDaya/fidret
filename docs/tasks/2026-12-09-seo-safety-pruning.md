@@ -1,11 +1,11 @@
 # SEO/GEO safety pruning and interactive focus
 
-- Status: review
+- Status: done
 - Human owner: Hadi Abou Daya
 - Agent or harness: Antigravity (Gemini)
 - Branch: hadi/seo-safety-pruning
-- Updated: 2026-12-10
-- Verification status: partial
+- Updated: 2026-12-15
+- Verification status: passed
 - AI-DLC: 1
 
 ## Purpose
@@ -49,9 +49,9 @@ Protect `fidret.com`'s search and AI-search standing against Google's Scaled Con
 - Profile: refactor
 - Depth: Standard
 - Rationale: Restructuring an existing static Astro website to eliminate thin/AI-slop routes while preserving interactive visitor craft fits `refactor` at `Standard` depth; research, architecture contracts, code/test updates and foundation checks apply, while new cloud infrastructure, team formation and live deployment execution are skipped as out of scope.
-- Current phase: operation
-- Gate basis: Hadi's explicit request on 2026-12-09/10 authorizing deep SEO/AI-slop pruning, PR review, fixes, merge and deployment while retaining `https://hadi.aboudaya.com/contact/`.
-- Operation status: PR #81 opened on `hadi/seo-safety-pruning`; addressed all independent SEO/copy and code/UX/security review findings and Chromium Back-button focus repair; pushing fixes for final GitHub Actions `foundation`, `runtime-bootstrap` and `seo-geo` verification before merge.
+- Current phase: complete
+- Gate basis: Hadi's explicit request on 2026-12-09/10 authorizing deep SEO/AI-slop pruning, PR review, fixes, merge and deployment while retaining `https://hadi.aboudaya.com/contact/`, plus 2026-12-15 closeout verification.
+- Operation status: PR #81 merged to `main` (`a5c6d5e`) and live on `https://fidret.com/`; verified all 6 canonical URLs, 3 `noindex, follow` interactive demos, `301` redirects, and `404` retired routes on 2026-12-15 (followed by `/404` `X-Robots-Tag: noindex` and dead-CSS cleanup on `hadi/seo-cleanup-verification`).
 
 | Stages | Disposition | Evidence or reason |
 | --- | --- | --- |
@@ -62,7 +62,8 @@ Protect `fidret.com`'s search and AI-search standing against Google's Scaled Con
 | practices-discovery, refined-mockups, user-stories | skipped | Existing Fidret design, search, craft and AI-DLC standards already govern implementation |
 | functional-design, nfr-requirements, nfr-design, code-generation, build-and-test | complete | Implemented 6-URL indexed core, 3 `noindex, follow` interactive demos, enriched JSON-LD, `public/_redirects`, updated validators/tests and passed full local gate on 2026-12-09 |
 | ci-pipeline, infrastructure-design | skipped | Existing static Cloudflare Pages config and GitHub `foundation`/`runtime-bootstrap`/`seo-geo` workflows remain unchanged |
-| deployment-execution, deployment-pipeline, environment-provisioning, feedback-optimization, incident-response, observability-setup, performance-validation | skipped | Live Cloudflare Pages deployment and post-deploy Search Console monitoring are outside local branch execution scope |
+| deployment-execution | complete | PR #81 merged to `main` (`a5c6d5e`) and deployed live to `https://fidret.com/`; all 6 canonical URLs, 3 `noindex, follow` demos, static `301` redirects, and retired `404`s verified live on 2026-12-15. |
+| deployment-pipeline, environment-provisioning, feedback-optimization, incident-response, observability-setup, performance-validation | skipped | Existing Cloudflare Pages pipeline retained; external Search Console monitoring and real-reader validation remain separate post-launch activities. |
 
 ## Traceability
 
@@ -89,14 +90,14 @@ Protect `fidret.com`'s search and AI-search standing against Google's Scaled Con
   - `python3 scripts/check_website.py`: Website OK (including `_redirects`, `NOINDEX_HTML_ROUTES`, zero `.md`, zero outbound GitHub links, zero em dashes, strict CSP).
   - `python3 scripts/check_seo.py`: SEO/GEO OK (6 indexed canonical URLs in `sitemap.xml` and `llms.txt`, 0 orphans, valid `BreadcrumbList`/`Person`/`Article`).
   - `python3 -m unittest discover -s tests -v`: 123 tests OK.
-- Not run locally: Playwright browser tests (`pnpm test:browser`, because `playwright` binary was not installed in this checkout's offline `node_modules`) and live Cloudflare Pages post-deployment HTTP verification.
+- 2026-12-15 (Live verification & closeout): Verified live `https://fidret.com/` after PR #81 (`a5c6d5e`) and PR #82 (`372aa4b`): all 6 canonical URLs (`/`, `/lab/`, `/lab/robotics-field-guide/`, `/explorations/signal-freshness/`, `/people/hadi/`, `/contact/`) return `HTTP/2 200` with exact canonicals, unique titles/descriptions, valid JSON-LD graphs, and matching `sitemap.xml`/`llms.txt`; all 3 demos (`/lab/autonomous-farm/`, `/lab/ai-software-factory/`, `/lab/agentic-company-harness/`) return `HTTP/2 200` with `<meta name="robots" content="noindex, follow">`; all `public/_redirects` sources (`/work/`, `/work`, `/work/signal-freshness/`, `/explorations/signal-freshness/method/`, `/lab/robotics-field-guide/sources/`, `/project/`, `/charter/`, `/approach/`, `/approach`) return `HTTP/2 301`; retired synthetic routes (`/people/elie/`, `/lab/autonomous-farm/sources/`, `/lab/autonomous-farm/operating-brief.md`, `/lab/agentic-company-harness/workflow-brief/`, `/AGENTS.md`) return `HTTP/2 404` with `noindex`. Also added `/404` `X-Robots-Tag: noindex` in `public/_headers` and pruned remaining unused selectors in `visitor.css` and `knowledge.css` on `hadi/seo-cleanup-verification`.
 
 ## Handoff
 
-- Checkpoint: PR #81 opened and updated with fixes from both independent reviews (corrected Signal Freshness replay count to 8 expired values / 2 rollbacks with Python parity test, added `robotics-field-guide.png` and regenerated all social previews, restored `previousFocus`/`rAF` Back-button focus repair and per-control click binding in `lab-experience.js`, fixed CSS polish regressions, hardened `_redirects`/`X-Robots-Tag`/`NOINDEX_HTML_ROUTES` validators, and synchronized docs).
-- Remaining work: Confirm green GitHub Actions checks (`foundation`, `runtime-bootstrap`, `seo-geo`) on updated PR #81 head, merge to `main`, and verify live Cloudflare Pages deployment.
-- Next action: Push review fixes to `hadi/seo-safety-pruning` and verify required GitHub checks before merging PR #81.
+- Checkpoint: PR #81 merged (`a5c6d5e`), verified live across all canonical routes, `noindex` demos, `301` redirects, and `404`s on 2026-12-15; `/404` header hardening and dead CSS pruning completed on follow-up branch `hadi/seo-cleanup-verification`.
+- Remaining work: None for this task.
+- Next action: Inspect Search Console / Bing Webmaster indexing and coverage once Google/Bing recrawl `fidret.com`.
 - Blockers: None.
-- Acceptance basis: Hadi's explicit request on 2026-12-09/10 to open a PR, perform a full review, fix findings and deploy once full review and checks pass.
-- Publication: PR #81 (`https://github.com/HadiAbouDaya/fidret/pull/81`) open on `hadi/seo-safety-pruning`; review fixes ready to push; not yet merged or deployed.
-- Last verified: 2026-12-10 (`sh scripts/check_deployment.sh` re-run after review fixes; Chromium browser suite pending updated GitHub CI run).
+- Acceptance basis: Hadi's explicit request on 2026-12-09/10 to prune AI-slop/doorway routes and deploy after full review and checks, plus 2026-12-15 live verification and cleanup.
+- Publication: PR #81 (`https://github.com/HadiAbouDaya/fidret/pull/81`) merged into `main` (`a5c6d5e`) and live on `https://fidret.com/`.
+- Last verified: 2026-12-15 (live `https://fidret.com/` crawl across all canonicals, `noindex` demos, `301`s, `404`s, and `sitemap.xml`/`llms.txt`).
