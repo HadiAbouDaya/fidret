@@ -1,6 +1,6 @@
 # Homepage AI perspective without SEO/GEO harm
 
-- Status: review
+- Status: done
 - Human owner: Hadi Abou Daya
 - Agent or harness: Antigravity (Gemini)
 - Branch: hadi/homepage-ai-perspective
@@ -47,9 +47,9 @@ Surface Fidret's point of view on enterprise AI and data (developed on the local
 - Profile: feature
 - Depth: Standard
 - Rationale: Replacing a core homepage section while preserving SEO/GEO, design craft, and static CSP invariants maps to `feature` at `Standard` depth; domain/code/test/visual verification stages run, while team formation, new infrastructure, and live deployment stages are skipped.
-- Current phase: operation
-- Gate basis: Hadi requested surfacing the AI perspective on the website while protecting SEO and GEO, and approved the tightened 2026-12-15 copy/visual comparison (`"okk"`). Standing authorization (`AGENTS.md`, `CONTRIBUTING.md`) covers opening the PR, confirming required GitHub checks (`foundation`, `runtime-bootstrap`, `seo-geo`), and merging to `main`.
-- Operation status: Implemented and verified locally on `hadi/homepage-ai-perspective`; opening PR against `main` for required GitHub Actions checks before merge. Cloudflare Pages deployment remains separate.
+- Current phase: complete
+- Gate basis: Hadi requested surfacing the AI perspective on the website while protecting SEO and GEO, approved the tightened 2026-12-15 copy/visual comparison (`"okk"`), authorized merging (`"You can do it, you can merge and continue to do everything"`), and requested final SEO/GEO hardening and cleanup.
+- Operation status: PR #82 merged to `main` (`372aa4b`) and deployed via Cloudflare Pages (`e604e6a8-0b2d-48ed-aef2-b7715c4a2ca7`); verified live on `https://fidret.com/`, followed by `/404` header hardening and dead CSS pruning on `hadi/seo-cleanup-verification`.
 
 | Stages | Disposition | Evidence or reason |
 | --- | --- | --- |
@@ -60,7 +60,8 @@ Surface Fidret's point of view on enterprise AI and data (developed on the local
 | practices-discovery, refined-mockups, user-stories | skipped | Covered by [design brief](../design/fidret-design-brief.md), [search skill](../../skills/fidret-search/SKILL.md), and existing homepage grammar. |
 | functional-design, nfr-requirements, nfr-design, code-generation, build-and-test | complete | Implemented edits in `src/pages/index.astro`, `src/styles/visitor.css`, `src/pages/llms.txt.ts`, and `tests/build.test.mjs`; passed `sh scripts/check_deployment.sh` and headless Chrome visual/keyboard/font/print audit on built `website/`. |
 | ci-pipeline, infrastructure-design | skipped | Existing Cloudflare Pages config, `_headers`, `_redirects`, and GitHub Actions workflows stay unchanged. |
-| deployment-execution, deployment-pipeline, environment-provisioning, feedback-optimization, incident-response, observability-setup, performance-validation | skipped | Local review branch only; remote push, PR merge, and Cloudflare Pages deployment await Hadi's review of the homepage copy and rendered layout. |
+| deployment-execution | complete | PR #82 merged to `main` (`372aa4b`), Cloudflare Pages deployed `e604e6a8-0b2d-48ed-aef2-b7715c4a2ca7`, and live `https://fidret.com/` passed HTML/CSS parity, security header, and Chrome render checks on 2026-12-15. |
+| deployment-pipeline, environment-provisioning, feedback-optimization, incident-response, observability-setup, performance-validation | skipped | Existing Cloudflare Pages pipeline used; live Search Console/CrUX telemetry and human comprehension study remain separate post-launch observation. |
 
 ## Traceability
 
@@ -94,14 +95,16 @@ Surface Fidret's point of view on enterprise AI and data (developed on the local
   - Zero horizontal overflow (`scrollWidth <= innerWidth`) at `1440x900`, `768x1024`, `390x844`, `320x740`, and `1280x900` with 200% enlarged root font size (`32px`); `#approach` desktop height reduced from `963.5px` to `691.4px`.
   - JS-disabled keyboard navigation verified visible focus outlines on `.skip-link`, Hadi profile link, `Contact Hadi`, and header navigation (`Lab` -> `/lab/`, `About` -> `/people/hadi/`, `Contact` -> `/contact/`).
   - Visually inspected updated screenshots (`home-section-desktop-1440.png`, `home-desktop-1440.png`, `home-tablet-768.png`, `home-mobile-390.png`, `home-narrow-320.png`, `home-enlarged-200pct.png`) and `home-print.pdf`.
-- Limits and checks not run: `pnpm test:browser` (`tests/browser/*.test.mjs`) was not run directly because Playwright's `.local/playwright` headless shell binary is not installed in this worktree (covered instead for `/` via Playwright + `/usr/bin/google-chrome`). Live Cloudflare Pages deployment, live Search Console / Bing Webmaster indexing/AI citation reports, real-user comprehension testing, and screen-reader listening were not performed.
+- 2026-12-15 (PR #82 CI, merge, and live verification): GitHub Actions passed `runtime-bootstrap`, `foundation` (including `pnpm test:browser`), and `seo-geo` on head `283bab2` across both `push` and `pull_request` runs (`0` review comments). PR #82 (`https://github.com/HadiAbouDaya/fidret/pull/82`) squash-merged into `main` as `372aa4b`. `Cloudflare Pages` succeeded (`e604e6a8-0b2d-48ed-aef2-b7715c4a2ca7`). Live `https://fidret.com/` returned `HTTP/2 200` with exact HTML/CSS byte parity (`/_astro/visitor.CHd5BlDt.css` and `/_astro/SiteLayout.BxFRD3Zi.css`), strict CSP/security headers, exact 6-URL `sitemap.xml` and `llms.txt` (`x-robots-tag: noindex`), `/approach/` `301` -> `/`, and clean headless Chrome renders at `1440x900`, `390x844`, and JS disabled (Cloudflare edge-injected `static.cloudflareinsights.com/beacon.min.js` blocked twice by Fidret's `script-src 'self'` CSP).
+- 2026-12-15 (SEO/CSS cleanup on `hadi/seo-cleanup-verification`): Hardened `/404` `X-Robots-Tag: noindex` in `public/_headers` (matching Cloudflare's `/404.html` -> `308` -> `/404` normalization), pruned 23 unused selectors from `src/styles/visitor.css` and 8 from `src/styles/knowledge.css`, closed completed task records, and re-verified `sh scripts/check_deployment.sh`.
+- Limits and checks not run: Search Console / Bing Webmaster indexing, impressions, AI citations, field Core Web Vitals, and real-reader validation require external accounts or human feedback outside repository checks.
 
 ## Handoff
 
-- Checkpoint: Refined homepage "How we think about AI" section (152 words + visual comparison card), `src/styles/visitor.css`, `src/pages/llms.txt.ts`, `tests/build.test.mjs`, and this AI-DLC task record are implemented, visually inspected, and verified on local branch `hadi/homepage-ai-perspective`.
-- Remaining work: Open PR to `main`, confirm required GitHub Actions checks (`foundation`, `runtime-bootstrap`, `seo-geo`) pass, merge PR, and verify live Cloudflare Pages deployment afterward.
-- Next action: Push `hadi/homepage-ai-perspective`, open PR to `main`, and verify required GitHub checks before merging.
+- Checkpoint: Homepage AI perspective shipped in PR #82 (`372aa4b`), live on `https://fidret.com/`, with `/404` header hardening and unused CSS cleanup packaged in follow-up branch `hadi/seo-cleanup-verification`.
+- Remaining work: None for this release.
+- Next action: Optionally disable Cloudflare Web Analytics automatic beacon injection in the Cloudflare dashboard if desired so Chrome console shows zero blocked-beacon CSP notices, and review Search Console / Bing Webmaster reports once crawled.
 - Blockers: None.
-- Acceptance basis: Hadi's request to show the research points on the website without hurting SEO and GEO, plus his 2026-12-15 approval (`"okk"`) of the tightened copy and visual comparison; standing authorization applies for PR and checked merge to `main`.
-- Publication: Local commits (`c4f055b`, `6ee0c79`, plus this task-record update) on branch `hadi/homepage-ai-perspective` in worktree `fidret-homepage-ai-perspective`; preparing to push and open PR to `main`.
-- Last verified: 2026-12-15 (`sh scripts/check_deployment.sh`, headless Chrome audit, and `git diff --check`).
+- Acceptance basis: Hadi's request, 2026-12-15 design approval (`"okk"`), merge authorization, and final cleanup/SEO-GEO optimization request.
+- Publication: PR #82 merged to `main` (`372aa4b`) and deployed to `https://fidret.com/`; cleanup closeout on `hadi/seo-cleanup-verification`.
+- Last verified: 2026-12-15 (PR #82 CI, live `https://fidret.com/` verification, and `sh scripts/check_deployment.sh` on cleanup branch).
