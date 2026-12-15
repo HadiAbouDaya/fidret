@@ -48,8 +48,8 @@ Surface Fidret's point of view on enterprise AI and data (developed on the local
 - Depth: Standard
 - Rationale: Replacing a core homepage section while preserving SEO/GEO, design craft, and static CSP invariants maps to `feature` at `Standard` depth; domain/code/test/visual verification stages run, while team formation, new infrastructure, and live deployment stages are skipped.
 - Current phase: operation
-- Gate basis: Hadi requested surfacing the AI perspective on the website while protecting SEO and GEO; changes remain on local branch `hadi/homepage-ai-perspective` pending Hadi's review.
-- Operation status: Implemented and verified locally on `hadi/homepage-ai-perspective`; no remote push, PR, merge, or Cloudflare Pages deployment performed, awaiting Hadi's review.
+- Gate basis: Hadi requested surfacing the AI perspective on the website while protecting SEO and GEO, and approved the tightened 2026-12-15 copy/visual comparison (`"okk"`). Standing authorization (`AGENTS.md`, `CONTRIBUTING.md`) covers opening the PR, confirming required GitHub checks (`foundation`, `runtime-bootstrap`, `seo-geo`), and merging to `main`.
+- Operation status: Implemented and verified locally on `hadi/homepage-ai-perspective`; opening PR against `main` for required GitHub Actions checks before merge. Cloudflare Pages deployment remains separate.
 
 | Stages | Disposition | Evidence or reason |
 | --- | --- | --- |
@@ -99,9 +99,9 @@ Surface Fidret's point of view on enterprise AI and data (developed on the local
 ## Handoff
 
 - Checkpoint: Refined homepage "How we think about AI" section (152 words + visual comparison card), `src/styles/visitor.css`, `src/pages/llms.txt.ts`, `tests/build.test.mjs`, and this AI-DLC task record are implemented, visually inspected, and verified on local branch `hadi/homepage-ai-perspective`.
-- Remaining work: Hadi review of the lighter copy and rendered visual comparison, followed by push/PR/CI (`foundation`, `runtime-bootstrap`, `seo-geo`), merge to `main`, and live Cloudflare Pages verification.
-- Next action: Review the local commits on `hadi/homepage-ai-perspective` and authorize pushing/opening a PR for `main`.
+- Remaining work: Open PR to `main`, confirm required GitHub Actions checks (`foundation`, `runtime-bootstrap`, `seo-geo`) pass, merge PR, and verify live Cloudflare Pages deployment afterward.
+- Next action: Push `hadi/homepage-ai-perspective`, open PR to `main`, and verify required GitHub checks before merging.
 - Blockers: None.
-- Acceptance basis: Hadi's request to show the research points on the website without hurting SEO and GEO, refined after his `"text heavy"` feedback; kept on a local review branch until Hadi approves.
-- Publication: Local commits on branch `hadi/homepage-ai-perspective` (in worktree `fidret-homepage-ai-perspective`); not pushed, PR'd, merged, or deployed.
+- Acceptance basis: Hadi's request to show the research points on the website without hurting SEO and GEO, plus his 2026-12-15 approval (`"okk"`) of the tightened copy and visual comparison; standing authorization applies for PR and checked merge to `main`.
+- Publication: Local commits (`c4f055b`, `6ee0c79`, plus this task-record update) on branch `hadi/homepage-ai-perspective` in worktree `fidret-homepage-ai-perspective`; preparing to push and open PR to `main`.
 - Last verified: 2026-12-15 (`sh scripts/check_deployment.sh`, headless Chrome audit, and `git diff --check`).
