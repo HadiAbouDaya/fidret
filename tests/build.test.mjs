@@ -197,6 +197,42 @@ test('actual Astro build rejects raw HTML through the configured Markdown pipeli
   assert.equal(repaired.status, 0, repaired.output);
 });
 
+test('homepage shows AI perspective with descriptive headings, no extra scripts and unchanged canonical SEO/GEO surface', () => {
+  const root = fixture();
+  const result = build(root);
+  assert.equal(result.status, 0, result.output);
+
+  const home = readFileSync(join(root, 'website/index.html'), 'utf8');
+  assert.match(home, /<h1>Experiments in dependable AI<\/h1>/);
+  assert.match(home, /id="approach"/);
+  assert.match(home, /<h2 id="approach-title">How we think about AI<\/h2>/);
+  assert.match(home, /Illustrative example/);
+  assert.match(home, /30s quotes/);
+  assert.match(home, /Stock on site/);
+  assert.match(home, /A year after you delegate this work to AI, will you understand your customers better, or will only your supplier\?/);
+  assert.doesNotMatch(home, /collaboration-summary/);
+  assert.doesNotMatch(home, /<script(?! type="application\/ld\+json")(?:\s|>)/i);
+  assert.match(home, /<link rel="canonical" href="https:\/\/fidret\.com\/">/);
+
+  const schema = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(home)[1]);
+  assert.deepEqual(schema['@graph'].map(node => node['@type']), ['Organization', 'WebSite', 'WebPage']);
+
+  const sitemap = readFileSync(join(root, 'website/sitemap.xml'), 'utf8');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  assert.deepEqual(locs, [
+    'https://fidret.com/',
+    'https://fidret.com/lab/',
+    'https://fidret.com/explorations/signal-freshness/',
+    'https://fidret.com/people/hadi/',
+    'https://fidret.com/contact/',
+    'https://fidret.com/lab/robotics-field-guide/',
+  ]);
+
+  const llms = readFileSync(join(root, 'website/llms.txt'), 'utf8');
+  assert.match(llms, /how we evaluate AI decisions/);
+  assert.equal([...llms.matchAll(/\]\(https:\/\/[^)]+\)/g)].length, 6);
+});
+
 test('actual Astro collection rejects an unregistered author', () => {
   const root = fixture();
   writePiece(root, 'wrong-author', { authors: ['unregistered'] });

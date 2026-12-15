@@ -13,7 +13,7 @@ export const GET: APIRoute = async () => {
 
 ## Core pages
 
-- [Fidret](${SITE_URL}/): Overview of Physical AI practice, experiments and interactive models.
+- [Fidret](${SITE_URL}/): Overview of Physical AI practice, experiments, interactive models and how we evaluate AI decisions.
 - [Fidret Lab](${SITE_URL}/lab/): Field guides, software experiments and interactive policy models.
 - [Hadi Abou Daya](${SITE_URL}/people/hadi/): Founder background, company overview and published work.
 - [Contact](${SITE_URL}/contact/): Inquiry route through Hadi Abou Daya.
