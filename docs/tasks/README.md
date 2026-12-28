@@ -4,6 +4,7 @@ Task records make work transferable between people and harnesses. Create a recor
 
 | Task | Human owner | State |
 | --- | --- | --- |
+| [Three illustrated X posts on robotics](2026-12-28-x-field-briefs-10-12.md) | Hadi Abou Daya | See task record |
 | [Homepage AI perspective](2026-12-14-homepage-ai-perspective.md) | Hadi Abou Daya | See task record |
 | [SEO/GEO safety pruning and interactive focus](2026-12-09-seo-safety-pruning.md) | Hadi Abou Daya | See task record |
 | [Site reading experience](2026-11-30-reading-experience.md) | Hadi Abou Daya | See task record |
